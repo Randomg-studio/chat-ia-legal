@@ -148,7 +148,7 @@
     e.preventDefault(); const f = e.currentTarget, clave = $('nue-clave').value;
     if (fuerzaClave(clave) < 3) return avisar(f, 'Usa una contraseña más segura: 12+ caracteres, con mayúsculas, números y símbolos.');
     ocupado(f, true);
-    try { await auth('user', { password: clave }, await token(), 'PUT'); f.reset(); avisar(f, 'Contraseña actualizada. Ya puedes usar NormaGo.', true); }
+    try { await auth('user', { password: clave }, await token(), 'PUT'); f.reset(); avisar(f, 'Contraseña actualizada. Ya puedes usar NormaGo.', true); pintar(); setTimeout(() => dlg.close(), 1800); }
     catch (err) { avisar(f, traducir(err)); } finally { ocupado(f, false); }
   });
 
