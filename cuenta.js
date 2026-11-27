@@ -6,7 +6,8 @@
   if (!CFG.SUPABASE_URL || !CFG.SUPABASE_KEY || !CFG.CUENTAS) return; // apagadas: el botón «Iniciar sesión» sigue oculto
   const $ = (id) => document.getElementById(id);
   const CLAVE = 'normago-sesion';
-  const SITIO = location.origin + location.pathname.replace(/[^/]*$/, '');
+  // Los enlaces de los correos (confirmar cuenta y nueva contraseña) vuelven al chat, donde se completa el paso
+  const SITIO = new URL('chat.html', location.href).href;
   const PERFILES = { estudiante: 'Estudiante de derecho', abogado: 'Abogado o abogada', docente: 'Docente o investigador', empresa: 'Empresa (RR. HH., cumplimiento o gestión)', otro: 'Otro' };
 
   let sesion = null;
