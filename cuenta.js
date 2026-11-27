@@ -131,7 +131,8 @@
     ocupado(f, true);
     try {
       guardar(deRespuesta(await auth('token?grant_type=password', { email: $('ent-correo').value.trim(), password: $('ent-clave').value })));
-      perfil = await cargarPerfil(); f.reset(); pintar(); dlg.close();
+      perfil = await cargarPerfil(); f.reset(); pintar();
+      if (quiere()) { quiere(false); abrirResena(); } else dlg.close();
     } catch (err) { avisar(f, traducir(err)); } finally { ocupado(f, false); }
   });
 
@@ -200,6 +201,7 @@
     guardar({ access_token: p.get('access_token'), refresh_token: p.get('refresh_token'), expira: Number(p.get('expires_at')) || Math.floor(Date.now() / 1000) + Number(p.get('expires_in') || 3600), id: u.id, email: u.email });
     perfil = await cargarPerfil(); pintar();
     if (p.get('type') === 'recovery') abrir('nueva');
+    else if (quiere()) { quiere(false); abrirResena(); }
     else { abrir('bienvenida'); }
   }
 
@@ -224,6 +226,15 @@
     } catch { /* sin reseña previa */ }
   }
   $('btn-resena').addEventListener('click', abrirResena);
+  // «Dejar mi reseña» desde la portada o la barra lateral: si no hay sesión, primero ingresa o crea su cuenta con su correo
+  // y, al volver (también desde el correo de confirmación), se abre el formulario solo.
+  const QUIERE = 'normago-quiere-resena';
+  const quiere = (v) => { try { v === undefined ? null : v ? localStorage.setItem(QUIERE, '1') : localStorage.removeItem(QUIERE); return localStorage.getItem(QUIERE) === '1'; } catch { return false; } };
+  function quiereResena() {
+    if (sesion) { quiere(false); abrirResena(); return; }
+    quiere(true); abrir('entrar'); $('nota-resena').classList.remove('oculto');
+  }
+  $('lat-resena').addEventListener('click', quiereResena);
   $('res-texto').addEventListener('input', (e) => { $('res-cuenta').textContent = `${e.target.value.length}/400`; });
   $('form-resena').addEventListener('submit', async (e) => {
     e.preventDefault(); const f = e.currentTarget;
@@ -259,7 +270,13 @@
   window.NormaGoCuenta.resena = abrirResena;
   window.NormaGoCuenta.dentro = () => Boolean(sesion);
 
-  (async () => { if (sesion) perfil = await cargarPerfil(); pintar(); await revisarEnlace(); })();
+  dlg.addEventListener('close', () => $('nota-resena').classList.add('oculto'));
+  (async () => {
+    if (sesion) perfil = await cargarPerfil(); pintar(); await revisarEnlace();
+    // Enlace directo «chat.html?resena=1» (botón de la portada)
+    const q = new URLSearchParams(location.search);
+    if (q.get('resena') === '1') { history.replaceState(null, '', location.pathname); quiereResena(); }
+  })();
   // Exponer el texto de perfiles para el formulario (una sola fuente)
   ['reg-perfil', 'cta-perfil'].forEach((id) => { $(id).innerHTML = Object.entries(PERFILES).map(([v, t]) => `<option value="${v}">${t}</option>`).join(''); });
 })();

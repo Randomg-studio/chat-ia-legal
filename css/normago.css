@@ -120,6 +120,8 @@ a{color:var(--ng-accion)}
 .ng-opinion .ng-est span{color:var(--ng-linea)}
 .ng-opinion p{margin:0}
 .ng-opinion footer{margin-top:auto;font-size:14px;color:var(--ng-suave)}
+.ng-op-acciones{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.ng-op-nota{flex-basis:100%;margin:0;font-size:14px;color:var(--ng-suave)!important}
 .ng-plan h3{margin-top:0}
 .ng-plan .ng-btn{margin-top:18px;width:100%}
 .ng-plan.destacado{border-color:#7fc8ec;box-shadow:0 18px 44px rgba(0,127,210,.15)}
