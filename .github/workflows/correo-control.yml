@@ -1,0 +1,21 @@
+# Correo de control de NormaGo: el día 2 de cada mes envía un correo a pagos@ por el SMTP de Brevo
+# (plantilla «Magic link» de Supabase, proyecto chat-ia-legal). Mantiene viva la clave SMTP «NormaGo»
+# (Brevo la apaga tras 90 días sin uso) y avisa si el correo dejó de funcionar: si un mes no llega, revisar la clave.
+# Requisito: que exista en NormaGo la cuenta de control pagos@flexgogroup.com (la crea el usuario una vez).
+# Solo usa la URL y la clave PÚBLICA (publishable) del proyecto; no hay secretos aquí.
+name: Correo de control mensual
+on:
+  schedule:
+    - cron: "0 14 2 * *"   # día 2 de cada mes, 9:00 a. m. de Perú
+  workflow_dispatch: {}
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enviar correo de control
+        run: |
+          codigo=$(curl -s -o /dev/null -w "%{http_code}" -X POST "https://venygswvufoanerexlnk.supabase.co/auth/v1/otp" \
+            -H "apikey: sb_publishable_a6haAJD2Nree6OFJqkTMqQ_MWDxTPFz" -H "Content-Type: application/json" \
+            -d '{"email":"pagos@flexgogroup.com","create_user":false}')
+          echo "Respuesta de Supabase: $codigo"
+          test "$codigo" = "200"
