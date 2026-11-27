@@ -155,12 +155,50 @@
       <button type="button" class="accion" data-copiar="fuentes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Copiar con fuentes</button>
       <button type="button" class="accion" disabled title="Muy pronto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>Exportar <span class="etq">Muy pronto</span></button>
     </div>`;
+    if (r.ficha) html += `<div class="valorar" data-ficha="${esc(r.ficha)}">
+      <span class="valorar-p">¿Te sirvió?</span>
+      <button type="button" class="voto" data-nota="3">Buena</button>
+      <button type="button" class="voto" data-nota="2">Regular</button>
+      <button type="button" class="voto" data-nota="1">Mala</button>
+      <div class="motivos" hidden><span>¿Por qué? (opcional)</span>
+        <button type="button" class="voto" data-motivo="fuente_incorrecta">Fuente incorrecta</button>
+        <button type="button" class="voto" data-motivo="incompleta">Incompleta</button>
+        <button type="button" class="voto" data-motivo="no_entendi">No la entendí</button>
+        <button type="button" class="voto" data-motivo="otro">Otro</button>
+        <button type="button" class="voto voto-enviar" data-motivo="">Enviar sin motivo</button>
+      </div>
+    </div>`;
     d.innerHTML = `${AVATAR}<div>${cabNorma}${html}</div>`;
     d.dataset.texto = (r.texto || '').replace(/\s*⚠️/g, '');
     d.dataset.fuentes = JSON.stringify((r.fuentes || []).map((f) => `[${f.n}] ${f.titulo} — ${f.url}`));
     pintarFuentes(r);
     if (r.fuentes?.length && !angosta()) abrirPanel(true);
   }
+
+  // «¿Te sirvió?»: se guarda solo la nota y el motivo (nunca el texto). Un voto por respuesta.
+  async function enviarVoto(caja, nota, motivo) {
+    caja.querySelectorAll('button').forEach((x) => { x.disabled = true; });
+    try {
+      const r = await fetch(`${CFG.SUPABASE_URL}/functions/v1/legal-chat`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: CFG.SUPABASE_KEY },
+        body: JSON.stringify({ accion: 'valorar', ficha: caja.dataset.ficha, nota, motivo }),
+      });
+      caja.innerHTML = `<span class="valorar-p">${r.ok || r.status === 409 ? 'Gracias por tu calificación.' : 'No pude guardar tu calificación.'}</span>`;
+    } catch { caja.innerHTML = '<span class="valorar-p">No pude guardar tu calificación.</span>'; }
+  }
+  mensajes.addEventListener('click', (e) => {
+    const v = e.target.closest('.voto');
+    if (!v) return;
+    const caja = v.closest('.valorar');
+    if (v.dataset.nota) {
+      const nota = Number(v.dataset.nota);
+      caja.dataset.nota = nota;
+      caja.querySelectorAll('[data-nota]').forEach((x) => x.classList.toggle('elegido', x === v));
+      if (nota === 3) enviarVoto(caja, 3, null);
+      else caja.querySelector('.motivos').hidden = false;
+    } else if (caja.dataset.nota) enviarVoto(caja, Number(caja.dataset.nota), v.dataset.motivo || null);
+  });
 
   // Clic en una cita o en una ficha: abre el panel y resalta la fuente. Botones de copiar.
   mensajes.addEventListener('click', async (e) => {
