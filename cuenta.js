@@ -100,6 +100,8 @@
     $('btn-entrar').classList.toggle('oculto', dentro);
     $('btn-cuenta').classList.toggle('oculto', !dentro);
     if (dentro) $('btn-cuenta').textContent = perfil?.nombre ? `Hola, ${perfil.nombre.split(' ')[0]}` : 'Mi cuenta';
+    // Aviso para el resto de la página (saludo del estado vacío)
+    document.dispatchEvent(new CustomEvent('normago-cuenta', { detail: { dentro, nombre: perfil?.nombre ? perfil.nombre.split(' ')[0] : '' } }));
   }
   $('btn-entrar').addEventListener('click', () => abrir('entrar'));
   $('btn-cuenta').addEventListener('click', () => {

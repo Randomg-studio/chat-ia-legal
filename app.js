@@ -1,42 +1,84 @@
-// NORMAGO by FlexGo Group · app beta v4 (cuentas C1) (manual maestro v1.0; la asistente es Norma)
+// NORMAGO by FlexGo Group · espacio de trabajo del chat · app v5 (27-nov-2026)
+// Conversación + panel de fuentes. No guarda conversaciones: viven solo en esta pestaña.
 (() => {
   const CFG = window.LEGAL_CONFIG || {};
   const $ = (id) => document.getElementById(id);
-  // Aviso informativo de cookies (una sola vez; solo guarda que se vio)
+  const raiz = document.documentElement;
+
+  // ---------- Aviso legal y de cookies de la primera visita ----------
   const AVISO = 'flexgo-aviso-cookies';
   let visto = false;
-  try { visto = localStorage.getItem(AVISO) === 'v2'; } catch { /* navegador sin almacenamiento */ }
+  try { visto = localStorage.getItem(AVISO) === 'v2'; } catch { /* sin almacenamiento */ }
   if (!visto) {
     $('aviso-cookies').classList.remove('oculto');
     $('cookies-ok').addEventListener('click', () => {
-      try { localStorage.setItem(AVISO, 'v2'); } catch { /* sin almacenamiento: solo se oculta */ }
+      try { localStorage.setItem(AVISO, 'v2'); } catch { /* solo se oculta */ }
       $('aviso-cookies').classList.add('oculto');
     });
   }
 
-  // «Fuentes jurídicas»: muestra la lista de fuentes oficiales donde busca Norma
-  $('ver-fuentes').addEventListener('click', () => {
-    const lista = $('lista-fuentes'), abierta = lista.classList.toggle('oculto') === false;
-    $('ver-fuentes').setAttribute('aria-expanded', String(abierta));
+  // ---------- Tema: sigue al sistema; el botón fija claro u oscuro ----------
+  const oscuroAhora = () => raiz.dataset.theme ? raiz.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  const pintarTema = () => {
+    const osc = oscuroAhora();
+    $('tema').setAttribute('aria-label', osc ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+    document.querySelector('meta[name="theme-color"]').content = osc ? '#101318' : '#F4F7FC';
+  };
+  $('tema').addEventListener('click', () => {
+    const osc = !oscuroAhora();
+    raiz.dataset.theme = osc ? 'dark' : 'light';
+    try { localStorage.setItem('normago-tema', osc ? 'oscuro' : 'claro'); } catch { /* sin almacenamiento */ }
+    pintarTema();
+  });
+  pintarTema();
+
+  // ---------- Barra lateral (cajón en el celular) ----------
+  const lateral = $('lateral'), velo = $('velo');
+  const abrirLateral = (si) => {
+    lateral.classList.toggle('abierta', si); velo.hidden = !si;
+    $('abrir-lateral').setAttribute('aria-expanded', String(si));
+    if (si) $('cerrar-lateral').focus();
+  };
+  $('abrir-lateral').addEventListener('click', () => abrirLateral(true));
+  $('cerrar-lateral').addEventListener('click', () => abrirLateral(false));
+
+  // ---------- Panel de fuentes ----------
+  const panel = $('panel-fuentes'), pf = $('pf-cuerpo');
+  const angosta = () => matchMedia('(max-width:1180px)').matches;
+  function abrirPanel(si) {
+    panel.hidden = !si;
+    $('abrir-fuentes').setAttribute('aria-expanded', String(si));
+    if (angosta()) velo.hidden = !si && !lateral.classList.contains('abierta');
+  }
+  velo.addEventListener('click', () => { abrirLateral(false); abrirPanel(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { abrirLateral(false); if (angosta()) abrirPanel(false); } });
+  $('abrir-fuentes').addEventListener('click', () => abrirPanel(panel.hidden));
+  $('cerrar-fuentes').addEventListener('click', () => abrirPanel(false));
+  const LISTA_OFICIAL = ['El Peruano (diario oficial y normas actualizadas)', 'SPIJ del Minjus (acceso libre)', 'Congreso de la República', 'Tribunal Constitucional', 'Poder Judicial (jurisprudencia sistematizada)', 'Indecopi', 'SUNAT y Tribunal Fiscal (MEF)', 'SUNARP (Tribunal Registral)', 'SUNAFIL', 'SERVIR', 'gob.pe', 'Corte IDH, OEA, ONU (CNUDMI y tratados) y CIADI'];
+  $('ver-fuentes-oficiales').addEventListener('click', () => {
+    pf.innerHTML = `<p class="pf-seccion">Dónde busca Norma</p><ul class="pf-lista">${LISTA_OFICIAL.map((x) => `<li>${x}</li>`).join('')}</ul><p class="pf-nota">Norma busca solo en estas páginas oficiales. Cada dato que cita trae su enlace; si no encuentra una fuente, te lo dice.</p>`;
+    abrirLateral(false); abrirPanel(true);
   });
 
   const listo = Boolean(CFG.SUPABASE_URL && CFG.SUPABASE_KEY);
-  // Sin servidor configurado: se avisa en la página (el HTML ya trae el estado conectado)
   if (!listo) {
-    $('lema').textContent = 'Tu inteligencia artificial especializada en derecho. Muy pronto podrás consultar a Norma.';
-    if ($('etiqueta-consultas')) $('etiqueta-consultas').textContent = 'Muy pronto';
-    const p = document.createElement('div');
-    p.className = 'pronto';
-    p.innerHTML = '<b>Muy pronto</b>Estamos conectando a Norma con las fuentes oficiales. Vuelve en unos días.';
-    $('zona-chat').replaceWith(p);
+    $('lema').textContent = 'Muy pronto podrás consultar a Norma.';
+    $('formulario').querySelectorAll('textarea,button').forEach((e) => { e.disabled = true; });
     return;
   }
 
-  const historial = []; // solo en esta pestaña; no se guarda en ningún lado
-  const mensajes = $('mensajes'), caja = $('pregunta'), boton = $('enviar');
+  const historial = []; // solo en esta pestaña
+  const lienzo = $('lienzo'), mensajes = $('mensajes'), caja = $('pregunta'), boton = $('enviar');
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const seguro = (u) => { try { const x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:' ? x.href : '#'; } catch { return '#'; } };
+  const dominio = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 
-  const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  // Markdown mínimo y seguro (primero se escapa todo el HTML)
+  // Saludo con el nombre si hay sesión
+  document.addEventListener('normago-cuenta', (e) => {
+    $('saludo').textContent = e.detail?.nombre ? `Hola, ${e.detail.nombre}. Soy Norma, tu asistente de inteligencia artificial jurídica.` : 'Soy Norma, tu asistente de inteligencia artificial jurídica.';
+  });
+
+  // Markdown mínimo y seguro (primero se escapa todo)
   function md(t) {
     const lineas = esc(t).split('\n');
     let html = '', lista = null;
@@ -44,7 +86,8 @@
     const enLinea = (s) => s
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
       .replace(/(^|[^*])\*(?!\s)(.+?)\*/g, '$1<em>$2</em>')
-      .replace(/ \[(\d+)\]/g, ' <a class="marca-cita" href="#f-$1">[$1]</a>');
+      .replace(/ ?\[(\d+)\]/g, ' <a class="cita" href="#f-$1" data-n="$1" aria-label="Fuente $1">$1</a>')
+      .replace(/ ?⚠️/g, ' <span class="marca-aviso" title="Sin fuente oficial verificada">⚠</span>');
     for (const l of lineas) {
       const ul = l.match(/^\s*[-•*]\s+(.*)/), ol = l.match(/^\s*\d+[.)]\s+(.*)/), h = l.match(/^#{1,4}\s+(.*)/);
       if (ul || ol) {
@@ -58,78 +101,121 @@
     cerrar();
     return html;
   }
-  const seguro = (u) => { try { const x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:' ? x.href : '#'; } catch { return '#'; } };
 
-  // Mensaje de Norma: avatar (isotipo, manual §78) + cuerpo
-  const conNorma = (html) => `<img class="avatar" src="img/isotipo-256.png" width="40" height="40" alt=""><div class="cuerpo"><span class="quien">Norma</span>${html}</div>`;
+  // ⚠️: al final de su oración; si sigue una cita, se quita; nunca en la línea fija de cierre
+  function limpiarAvisos(t) {
+    return t.replace(/([.!?:)])\s*⚠️\s*/g, '$1 ⁣ ')
+      .replace(/(\s?)⚠️([^.!?\n]*[.!?]?)/g, (m, sp, resto) => resto.trim() ? `${sp}${resto.replace(/^\s+/, sp ? '' : '')} ⚠️` : ' ⚠️')
+      .replace(/ ⁣ /g, ' ⚠️ ').replace(/ ⚠️ $/gm, ' ⚠️')
+      .replace(/\s*⚠️(\s*\[\d+\])/g, '$1')
+      .split('\n').map((l) => /no sustituye el asesoramiento profesional/i.test(l) ? l.replace(/\s*⚠️/g, '') : l).join('\n');
+  }
 
+  const AVATAR = '<img class="avatar" src="img/isotipo-256.png" width="36" height="36" alt="">';
+  const cabNorma = '<div class="quien">Norma <small>· Inteligencia artificial jurídica</small></div>';
+
+  function mostrarConversacion() { $('vacio').classList.add('oculto'); mensajes.classList.remove('oculto'); }
   function agregar(clase, html) {
+    mostrarConversacion();
     const d = document.createElement('div');
-    d.className = `msj ${clase}`;
-    d.innerHTML = html;
+    d.className = `msj ${clase}`; d.innerHTML = html;
     mensajes.appendChild(d);
-    mensajes.scrollTop = mensajes.scrollHeight;
+    lienzo.scrollTop = lienzo.scrollHeight;
     return d;
   }
 
-  function pintarRespuesta(d, r) {
-    let html = (r.avisos || []).map((a) => `<div class="alerta">⚠️ ${esc(a)}</div>`).join('');
-    // El aviso ⚠️ va al final de la oración (el texto llega cortado donde empieza o termina una cita)
-    // Si el ⚠️ llega justo después de un punto, pertenece a la oración anterior: se queda ahí (marcador temporal).
-    const mover = (t) => t.replace(/([.!?:)])\s*⚠️\s*/g, '$1 \u2063 ')
-      .replace(/(\s?)⚠️([^.!?\n]*[.!?]?)/g, (m, sp, resto) => resto.trim() ? `${sp}${resto.replace(/^\s+/, sp ? '' : '')} ⚠️` : ' ⚠️')
-      .replace(/ \u2063 /g, ' ⚠️ ').replace(/ ⚠️ $/gm, ' ⚠️');
-    // Si justo después viene una cita [n], esa oración sí tiene fuente: se quita el ⚠️
-    const texto = mover(r.texto || '').replace(/\s*⚠️(\s*\[\d+\])/g, '$1')
-      // La línea fija de cierre («no sustituye el asesoramiento profesional») no cita normas: sin ⚠️
-      .split('\n').map((l) => /no sustituye el asesoramiento profesional/i.test(l) ? l.replace(/\s*⚠️/g, '') : l).join('\n');
-    if (!texto.includes('⚠️')) r.avisos = (r.avisos || []).filter((a) => !a.includes('marcadas con ⚠️'));
-    html = (r.avisos || []).map((a) => `<div class="alerta">⚠️ ${esc(a)}</div>`).join('');
-    html += md(texto);
+  function pintarFuentes(r) {
+    let html = '';
     if (r.fuentes?.length) {
-      html += `<div class="fuentes"><h4>Fuentes oficiales</h4><ol>` + r.fuentes.map((f) =>
-        `<li id="f-${f.n}"><a href="${esc(seguro(f.url))}" target="_blank" rel="noopener noreferrer">${esc(f.titulo)}</a>${f.cita ? `<q>${esc(f.cita)}</q>` : ''}</li>`).join('') + `</ol></div>`;
+      html += '<p class="pf-seccion">Citadas en la respuesta</p>' + r.fuentes.map((f) =>
+        `<a class="pf-item" id="f-${f.n}" href="${esc(seguro(f.url))}" target="_blank" rel="noopener noreferrer"><span class="pf-dominio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V7Z"/><path d="m9 12 2 2 4-4"/></svg>${esc(dominio(f.url))} · oficial</span><span class="pf-titulo"><span class="pf-num">${f.n}</span>${esc(f.titulo)}</span>${f.cita ? `<span class="pf-cita">«${esc(f.cita)}»</span>` : ''}</a>`).join('');
     } else {
-      html += `<p class="sinfuente">No he podido verificar fuentes oficiales para esta respuesta.</p>`;
+      html += '<p class="pf-nota">Esta respuesta no trae fuentes oficiales citadas.</p>';
     }
     if (r.consultadas?.length) {
-      html += `<div class="fuentes"><h4>Otras páginas oficiales consultadas</h4><p class="sinfuente">La búsqueda las encontró, pero no respaldan una frase concreta de la respuesta.</p><ul>` + r.consultadas.map((f) =>
-        `<li><a href="${esc(seguro(f.url))}" target="_blank" rel="noopener noreferrer">${esc(f.titulo)}</a></li>`).join('') + `</ul></div>`;
+      html += '<p class="pf-seccion">Otras páginas oficiales consultadas</p><p class="pf-nota">La búsqueda las encontró, pero no respaldan una frase concreta.</p>' + r.consultadas.map((f) =>
+        `<a class="pf-item" href="${esc(seguro(f.url))}" target="_blank" rel="noopener noreferrer"><span class="pf-dominio">${esc(dominio(f.url))}</span><span class="pf-titulo">${esc(f.titulo)}</span></a>`).join('');
     }
-    d.innerHTML = conNorma(html);
+    pf.innerHTML = html;
+    const n = r.fuentes?.length || 0;
+    $('contador-fuentes').hidden = !n; $('contador-fuentes').textContent = n;
   }
+
+  function pintarRespuesta(d, r) {
+    const texto = limpiarAvisos(r.texto || '');
+    const conMarcas = texto.includes('⚠️');
+    const avisos = (r.avisos || []).filter((a) => conMarcas || !a.includes('marcadas con ⚠️'));
+    let html = `<div class="respuesta">${md(texto)}</div>`;
+    if (avisos.length) html += avisos.map((a) => `<p class="nota-aviso"><span aria-hidden="true">⚠</span><span>${esc(a.replace(/⚠️/g, '⚠'))}</span></p>`).join('');
+    if (r.fuentes?.length) html += `<div class="fuentes-mini">${r.fuentes.map((f) => `<a class="fuente-chip" href="#f-${f.n}" data-n="${f.n}"><b>${f.n}</b>${esc(dominio(f.url))}</a>`).join('')}</div>`;
+    html += `<div class="acciones">
+      <button type="button" class="accion" data-copiar="texto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copiar</button>
+      <button type="button" class="accion" data-copiar="fuentes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Copiar con fuentes</button>
+      <button type="button" class="accion" disabled title="Muy pronto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>Exportar <span class="etq">Muy pronto</span></button>
+    </div>`;
+    d.innerHTML = `${AVATAR}<div>${cabNorma}${html}</div>`;
+    d.dataset.texto = (r.texto || '').replace(/\s*⚠️/g, '');
+    d.dataset.fuentes = JSON.stringify((r.fuentes || []).map((f) => `[${f.n}] ${f.titulo} — ${f.url}`));
+    pintarFuentes(r);
+    if (r.fuentes?.length && !angosta()) abrirPanel(true);
+  }
+
+  // Clic en una cita o en una ficha: abre el panel y resalta la fuente. Botones de copiar.
+  mensajes.addEventListener('click', async (e) => {
+    const c = e.target.closest('[data-n]');
+    if (c) {
+      e.preventDefault();
+      abrirPanel(true);
+      const item = $(`f-${c.dataset.n}`);
+      if (item) { pf.querySelectorAll('.resaltada').forEach((x) => x.classList.remove('resaltada')); item.classList.add('resaltada'); item.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+      return;
+    }
+    const b = e.target.closest('[data-copiar]');
+    if (b) {
+      const msj = b.closest('.msj');
+      let t = msj.dataset.texto || '';
+      if (b.dataset.copiar === 'fuentes') { const fs = JSON.parse(msj.dataset.fuentes || '[]'); if (fs.length) t += '\n\nFuentes oficiales:\n' + fs.join('\n'); t += '\n\n— NormaGo by FlexGo Group. Información de apoyo; no sustituye el asesoramiento profesional.'; }
+      const antes = b.innerHTML;
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Copiado ✓'; } catch { b.textContent = 'No se pudo copiar'; }
+      setTimeout(() => { b.innerHTML = antes; }, 1600);
+    }
+  });
 
   async function consultar(texto) {
     boton.disabled = true; caja.value = ''; ajustar();
-    agregar('yo', esc(texto).replace(/\n/g, '<br>'));
-    const d = agregar('ia', conNorma('<div class="pensando" role="status"><i></i>Identificando información jurídica relevante… puede tardar hasta un minuto.</div>'));
+    agregar('yo', esc(texto));
+    const d = agregar('ia', `${AVATAR}<div>${cabNorma}<div class="pensando" role="status"><span class="puntos"><i></i><i></i><i></i></span>Identificando información jurídica relevante…</div></div>`);
     try {
-      const tk = window.NormaGoCuenta ? await window.NormaGoCuenta.token() : null; // con cuenta: cupo y perfil propios
+      const tk = window.NormaGoCuenta ? await window.NormaGoCuenta.token() : null;
       const r = await fetch(`${CFG.SUPABASE_URL}/functions/v1/legal-chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', apikey: CFG.SUPABASE_KEY, ...(tk ? { Authorization: `Bearer ${tk}` } : {}) },
         body: JSON.stringify({ pregunta: texto, historial: historial.slice(-6) }),
       });
       const datos = await r.json().catch(() => ({}));
-      if (!r.ok) { d.innerHTML = conNorma(`<div class="alerta">${esc(datos.mensaje || 'No pude completar tu consulta. Inténtalo nuevamente.')}</div>`); return; }
+      if (!r.ok) { d.innerHTML = `${AVATAR}<div>${cabNorma}<p class="nota-error">${esc(datos.mensaje || 'No pude completar tu consulta. Inténtalo nuevamente.')}</p></div>`; return; }
       pintarRespuesta(d, datos);
       historial.push({ rol: 'user', contenido: texto }, { rol: 'assistant', contenido: datos.texto || '' });
       if (typeof datos.restantes === 'number') $('restantes').textContent = datos.restantes === 1 ? 'Te queda 1 consulta hoy' : `Te quedan ${datos.restantes} consultas hoy`;
     } catch {
-      d.innerHTML = conNorma('<div class="alerta">No pude completar tu consulta. Revisa tu conexión e inténtalo nuevamente.</div>');
+      d.innerHTML = `${AVATAR}<div>${cabNorma}<p class="nota-error">No pude completar tu consulta. Revisa tu conexión e inténtalo nuevamente.</p></div>`;
     } finally {
-      boton.disabled = false; mensajes.scrollTop = mensajes.scrollHeight;
+      boton.disabled = false; caja.focus();
     }
   }
 
-  function ajustar() { caja.style.height = 'auto'; caja.style.height = Math.min(caja.scrollHeight, 180) + 'px'; }
+  function ajustar() { caja.style.height = 'auto'; caja.style.height = Math.min(caja.scrollHeight, 240) + 'px'; }
   caja.addEventListener('input', ajustar);
-  caja.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('formulario').requestSubmit(); } });
+  caja.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); $('formulario').requestSubmit(); } });
   $('formulario').addEventListener('submit', (e) => {
     e.preventDefault();
     const t = caja.value.trim();
     if (t.length >= 3 && !boton.disabled) consultar(t);
   });
-  // Accesos rápidos: escriben el inicio de la consulta para que la persona la complete
-  document.querySelectorAll('.accesos button[data-plantilla]').forEach((b) => b.addEventListener('click', () => { caja.value = b.dataset.plantilla; ajustar(); caja.focus(); caja.setSelectionRange(caja.value.length, caja.value.length); }));
+  document.querySelectorAll('.materia').forEach((b) => b.addEventListener('click', () => { caja.value = b.dataset.consulta; ajustar(); caja.focus(); caja.setSelectionRange(caja.value.length, caja.value.length); }));
+  $('nueva-consulta').addEventListener('click', () => {
+    historial.length = 0; mensajes.innerHTML = ''; mensajes.classList.add('oculto'); $('vacio').classList.remove('oculto');
+    pf.innerHTML = '<p class="pf-vacio">Cuando Norma responda, aquí verás cada fuente oficial con su enlace y el texto citado.</p>';
+    $('contador-fuentes').hidden = true; abrirPanel(false); abrirLateral(false); caja.value = ''; ajustar(); caja.focus();
+  });
 })();
