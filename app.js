@@ -61,7 +61,9 @@
 
   function pintarRespuesta(d, r) {
     let html = (r.avisos || []).map((a) => `<div class="alerta">⚠️ ${esc(a)}</div>`).join('');
-    html += md(r.texto || '');
+    // El aviso ⚠️ va al final de la oración (el texto llega cortado donde empieza o termina una cita)
+    const mover = (t) => t.replace(/(\s?)⚠️([^.!?\n]*[.!?]?)/g, (m, sp, resto) => resto.trim() ? `${sp}${resto.replace(/^\s+/, sp ? '' : '')} ⚠️` : ' ⚠️');
+    html += md(mover(r.texto || ''));
     if (r.fuentes?.length) {
       html += `<div class="fuentes"><h4>Fuentes oficiales</h4><ol>` + r.fuentes.map((f) =>
         `<li id="f-${f.n}"><a href="${esc(seguro(f.url))}" target="_blank" rel="noopener noreferrer">${esc(f.titulo)}</a>${f.cita ? `<q>${esc(f.cita)}</q>` : ''}</li>`).join('') + `</ol></div>`;
