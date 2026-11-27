@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat con Norma · NormaGo</title>
+<link rel="canonical" href="https://normago.flexgogroup.com/chat.html">
+<meta name="description" content="NormaGo es la inteligencia artificial jurídica de FlexGo Group, diseñada para facilitar la investigación, el aprendizaje, la comprensión y el análisis del derecho.">
+<meta name="theme-color" content="#101318">
+<link rel="preload" href="fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=6">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NormaGo by FlexGo Group">
+<meta property="og:title" content="NormaGo · El derecho, ahora más inteligente.">
+<meta property="og:description" content="Inteligencia artificial jurídica de FlexGo Group. Investiga. Comprende. Argumenta.">
+<meta property="og:image" content="https://normago.flexgogroup.com/img/og-normago.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de NormaGo by FlexGo Group, inteligencia artificial jurídica, con el eslogan «El derecho, ahora más inteligente.»">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="envoltura">
+  <header class="barra">
+    <a class="marca" href="./" aria-label="NormaGo by FlexGo Group, ir a la portada">
+      <picture class="logo-claro">
+        <source srcset="img/normago-horizontal.webp" type="image/webp">
+        <img src="img/normago-horizontal.png" width="191" height="52" alt="NormaGo by FlexGo Group">
+      </picture>
+      <img class="logo-oscuro" src="img/isotipo-256.png" width="44" height="44" alt="NormaGo by FlexGo Group">
+    </a>
+    <div class="acciones-barra">
+      <span class="etiqueta">Beta</span>
+      <button type="button" class="btn-barra" id="btn-entrar">Iniciar sesión</button>
+      <button type="button" class="btn-barra oculto" id="btn-cuenta">Mi cuenta</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="inicio" aria-labelledby="titulo">
+      <h1 id="titulo">¿Qué investigamos hoy?</h1>
+      <p class="sub" id="lema">Tu inteligencia artificial especializada en derecho.</p>
+
+      <section class="chat" aria-label="Chat con Norma">
+        <div id="zona-chat">
+          <div id="mensajes" aria-live="polite">
+            <div class="msj ia bienvenida" id="vacio">
+              <img class="avatar" src="img/isotipo-256.png" width="40" height="40" alt="">
+              <div class="cuerpo">
+                <span class="quien">Norma</span>
+                <p>Hola, soy Norma, la inteligencia artificial jurídica de NormaGo by FlexGo Group.</p>
+                <p>Puedo ayudarte a investigar, comprender normas y desarrollar argumentos jurídicos, con fuentes oficiales.</p>
+                <p><strong>¿Qué investigamos hoy?</strong></p>
+              </div>
+            </div>
+          </div>
+          <form class="escribir" id="formulario">
+            <label class="solo-lectores" for="pregunta">Tu consulta jurídica</label>
+            <textarea id="pregunta" rows="1" maxlength="4000" placeholder="Consulta, investiga o analiza un tema jurídico..."></textarea>
+            <button type="submit" id="enviar">Enviar</button>
+          </form>
+          <div class="herramientas">
+            <button type="button" disabled>Adjuntar documentos <span class="pronto-tag">Muy pronto</span></button>
+            <button type="button" id="ver-fuentes" aria-expanded="false" aria-controls="lista-fuentes">Fuentes jurídicas</button>
+          </div>
+          <p class="lista-fuentes oculto" id="lista-fuentes">Norma busca solo en fuentes oficiales: El Peruano, SPIJ (acceso libre), Congreso, Tribunal Constitucional, Poder Judicial, Indecopi, SUNAT, Tribunal Fiscal, SUNARP, SUNAFIL, SERVIR, gob.pe y organismos internacionales oficiales (Corte IDH, OEA, ONU y CIADI).</p>
+          <div class="accesos" aria-label="Accesos rápidos">
+            <button type="button" data-plantilla="Investiga la jurisprudencia sobre ">Investigar jurisprudencia</button>
+            <button type="button" data-plantilla="Explícame qué dice y cómo se aplica la norma sobre ">Comprender una norma</button>
+            <button type="button" data-plantilla="Ayúdame a desarrollar argumentos y contraargumentos sobre ">Desarrollar argumentos</button>
+            <button type="button" data-plantilla="Quiero estudiar este tema jurídico: ">Estudiar un tema jurídico</button>
+            <button type="button" disabled>Analizar un documento <span class="pronto-tag">Muy pronto</span></button>
+            <button type="button" disabled>Redactar un escrito <span class="pronto-tag">Muy pronto</span></button>
+          </div>
+          <p class="pie-chat"><span id="restantes"></span> NormaGo puede cometer errores. Verifica las fuentes jurídicas relevantes. Beta gratis: 5 consultas al día por persona. No escribas nombres, DNI ni datos de tus clientes. No guardamos tus conversaciones: si recargas la página, se borran.</p>
+        </div>
+      </section>
+    </section>
+
+    <p class="aviso-legal"><a href="./">← Conoce NormaGo</a> · <strong>Aviso legal.</strong> NormaGo es una plataforma de inteligencia artificial especializada en información jurídica. Sus respuestas tienen carácter informativo, académico y de apoyo profesional. No constituyen asesoramiento legal personalizado ni sustituyen el criterio de un abogado habilitado. Verifica la exactitud, vigencia y aplicabilidad de las fuentes antes de tomar decisiones jurídicas.</p>
+  </main>
+
+  <footer>
+    <div>
+      <p class="eslogan">El derecho, ahora más inteligente.</p>
+      <span>NormaGo by FlexGo Group · Una inteligencia artificial de FlexGo Group · Tarapoto, Perú</span>
+    </div>
+    <nav aria-label="Enlaces legales"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="legal/cookies.html">Cookies</a><a href="https://flexgogroup.com/">flexgogroup.com</a></nav>
+  </footer>
+</div>
+<div id="aviso-cookies" class="aviso-cookies oculto" role="region" aria-label="Aviso legal y de cookies">
+  <span>NormaGo ofrece información jurídica con fines informativos y de apoyo; no sustituye a un abogado habilitado. No usamos cookies de publicidad ni de analítica. <a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="legal/cookies.html">Cookies</a></span>
+  <button type="button" id="cookies-ok">Entendido</button>
+</div>
+<dialog id="dlg-cuenta" aria-labelledby="dlg-titulo">
+  <button type="button" class="cerrar" aria-label="Cerrar">×</button>
+
+  <form id="form-entrar" data-vista="entrar" novalidate>
+    <h2 id="dlg-titulo">Inicia sesión en NormaGo</h2>
+    <label for="ent-correo">Correo</label>
+    <input id="ent-correo" type="email" autocomplete="email" required>
+    <label for="ent-clave">Contraseña</label>
+    <div class="clave"><input id="ent-clave" type="password" autocomplete="current-password" required><button type="button" class="ojo" aria-label="Mostrar contraseña" aria-pressed="false">Ver</button></div>
+    <p class="aviso-form" role="alert"></p>
+    <button type="submit" class="principal">Entrar</button>
+    <p class="enlaces"><button type="button" data-ir="olvido">Olvidé mi contraseña</button> · <button type="button" data-ir="registro">Crea tu cuenta</button></p>
+  </form>
+
+  <form id="form-registro" data-vista="registro" class="oculto" novalidate>
+    <h2>Crea tu cuenta</h2>
+    <p class="nota">Comienza tu experiencia con NormaGo. La beta es gratis: 5 consultas al día.</p>
+    <label for="reg-nombre">Nombre</label>
+    <input id="reg-nombre" type="text" autocomplete="name" maxlength="80" required>
+    <label for="reg-correo">Correo</label>
+    <input id="reg-correo" type="email" autocomplete="email" required>
+    <label for="reg-clave">Contraseña</label>
+    <div class="clave"><input id="reg-clave" type="password" autocomplete="new-password" minlength="12" required><button type="button" class="ojo" aria-label="Mostrar contraseña" aria-pressed="false">Ver</button></div>
+    <div class="fuerza" data-para="reg-clave" aria-live="polite"><div class="fuerza-barra"><i></i></div><small></small></div>
+    <label for="reg-perfil">¿Cuál es tu perfil? <span class="nota">(Norma ajusta la profundidad de sus respuestas)</span></label>
+    <select id="reg-perfil"></select>
+    <label class="check"><input id="reg-datos" type="checkbox" required> <span>Acepto la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> y el tratamiento de mis datos para usar NormaGo. <span class="nota">(obligatorio)</span></span></label>
+    <label class="check"><input id="reg-comunica" type="checkbox"> <span>Quiero recibir novedades de NormaGo por correo. <span class="nota">(opcional)</span></span></label>
+    <p class="aviso-form" role="alert"></p>
+    <button type="submit" class="principal">Crear cuenta</button>
+    <p class="enlaces"><button type="button" data-ir="entrar">Ya tengo cuenta</button></p>
+  </form>
+
+  <form id="form-olvido" data-vista="olvido" class="oculto" novalidate>
+    <h2>Recupera tu contraseña</h2>
+    <label for="olv-correo">Correo de tu cuenta</label>
+    <input id="olv-correo" type="email" autocomplete="email" required>
+    <p class="aviso-form" role="alert"></p>
+    <button type="submit" class="principal">Enviar enlace</button>
+    <p class="enlaces"><button type="button" data-ir="entrar">Volver</button></p>
+  </form>
+
+  <form id="form-nueva" data-vista="nueva" class="oculto" novalidate>
+    <h2>Crea tu nueva contraseña</h2>
+    <label for="nue-clave">Nueva contraseña</label>
+    <div class="clave"><input id="nue-clave" type="password" autocomplete="new-password" minlength="12" required><button type="button" class="ojo" aria-label="Mostrar contraseña" aria-pressed="false">Ver</button></div>
+    <div class="fuerza" data-para="nue-clave" aria-live="polite"><div class="fuerza-barra"><i></i></div><small></small></div>
+    <p class="aviso-form" role="alert"></p>
+    <button type="submit" class="principal">Guardar contraseña</button>
+  </form>
+
+  <div data-vista="bienvenida" class="oculto">
+    <h2>¡Tu cuenta está lista!</h2>
+    <p>Bienvenida o bienvenido a NormaGo. Norma ajustará sus respuestas a tu perfil.</p>
+    <p><strong>¿Qué investigamos hoy?</strong></p>
+    <button type="button" class="principal" onclick="this.closest('dialog').close()">Comenzar a investigar</button>
+  </div>
+
+  <div data-vista="cuenta" class="oculto">
+    <h2>Mi cuenta</h2>
+    <p class="nota"><span id="cta-correo"></span> · Plan: <span id="cta-plan"></span></p>
+    <form id="form-cuenta" novalidate>
+      <label for="cta-perfil">Perfil</label>
+      <select id="cta-perfil"></select>
+      <label class="check"><input id="cta-comunica" type="checkbox"> <span>Recibir novedades de NormaGo por correo</span></label>
+      <p class="aviso-form" role="alert"></p>
+      <button type="submit" class="principal">Guardar</button>
+    </form>
+    <p class="enlaces"><button type="button" id="btn-salir">Cerrar sesión</button> · <button type="button" data-ir="borrar">Borrar mi cuenta</button></p>
+  </div>
+
+  <form id="form-borrar" data-vista="borrar" class="oculto" novalidate>
+    <h2>Borrar mi cuenta</h2>
+    <p>Se borran tu cuenta y tu perfil de forma definitiva. No guardamos tus conversaciones. Esta acción no se puede deshacer.</p>
+    <label for="bor-confirma">Escribe <strong>BORRAR</strong> para confirmar</label>
+    <input id="bor-confirma" type="text" autocomplete="off">
+    <p class="aviso-form" role="alert"></p>
+    <button type="submit" class="peligro">Borrar mi cuenta</button>
+    <p class="enlaces"><button type="button" data-ir="cuenta">Cancelar</button></p>
+  </form>
+</dialog>
+<script src="config.js?v=2"></script>
+<script src="cuenta.js?v=1"></script>
+<script src="app.js?v=12"></script>
+</body>
+</html>

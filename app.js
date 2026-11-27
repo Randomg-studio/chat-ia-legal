@@ -24,7 +24,7 @@
   // Sin servidor configurado: se avisa en la página (el HTML ya trae el estado conectado)
   if (!listo) {
     $('lema').textContent = 'Tu inteligencia artificial especializada en derecho. Muy pronto podrás consultar a Norma.';
-    $('etiqueta-consultas').textContent = 'Muy pronto';
+    if ($('etiqueta-consultas')) $('etiqueta-consultas').textContent = 'Muy pronto';
     const p = document.createElement('div');
     p.className = 'pronto';
     p.innerHTML = '<b>Muy pronto</b>Estamos conectando a Norma con las fuentes oficiales. Vuelve en unos días.';

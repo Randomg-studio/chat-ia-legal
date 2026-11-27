@@ -3,11 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NormaGo · Inteligencia artificial jurídica</title>
+<title>NormaGo by FlexGo Group · El derecho, ahora más inteligente</title>
 <meta name="description" content="NormaGo es la inteligencia artificial jurídica de FlexGo Group, diseñada para facilitar la investigación, el aprendizaje, la comprensión y el análisis del derecho.">
-<meta name="theme-color" content="#101318">
-<link rel="preload" href="fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=5">
+<link rel="canonical" href="https://normago.flexgogroup.com/">
+<meta name="theme-color" content="#071F48">
+<link rel="preload" href="fuentes/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/menu-servicios.css?v=1">
+<link rel="stylesheet" href="css/barra.css?v=1">
+<link rel="stylesheet" href="css/pie.css?v=1">
+<link rel="stylesheet" href="css/normago.css?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
@@ -21,180 +25,136 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo de NormaGo by FlexGo Group, inteligencia artificial jurídica, con el eslogan «El derecho, ahora más inteligente.»">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Qué es NormaGo?","acceptedAnswer":{"@type":"Answer","text":"NormaGo es la inteligencia artificial jurídica de FlexGo Group, diseñada para facilitar la investigación, el aprendizaje, la comprensión y el análisis del derecho. Su asistente se llama Norma."}},{"@type":"Question","name":"¿NormaGo reemplaza a un abogado?","acceptedAnswer":{"@type":"Answer","text":"No. Sus respuestas tienen carácter informativo, académico y de apoyo profesional. No constituyen asesoramiento legal personalizado ni sustituyen el criterio de un abogado habilitado."}},{"@type":"Question","name":"¿De dónde salen las respuestas?","acceptedAnswer":{"@type":"Answer","text":"Norma busca solo en fuentes oficiales del Perú y muestra el enlace de cada dato. Si no encuentra una fuente oficial, lo dice."}},{"@type":"Question","name":"¿Guardan mis consultas?","acceptedAnswer":{"@type":"Answer","text":"No. Tus consultas y las respuestas no se guardan en nuestro servidor: la conversación vive solo en tu navegador."}},{"@type":"Question","name":"¿Cuánto cuesta?","acceptedAnswer":{"@type":"Answer","text":"Durante la beta es gratis, con 5 consultas al día por persona. Los planes Estudiante, Pro y Enterprise llegarán muy pronto."}}]}</script>
 </head>
 <body>
-<div class="envoltura">
-  <header class="barra">
-    <a class="marca" href="./">
-      <picture>
-        <source srcset="img/normago-horizontal.webp" type="image/webp">
-        <img src="img/normago-horizontal.png" width="191" height="52" alt="NormaGo by FlexGo Group">
-      </picture>
-    </a>
-    <div class="acciones-barra">
-      <span class="etiqueta">Beta</span>
-      <button type="button" class="btn-barra" id="btn-entrar">Iniciar sesión</button>
-      <button type="button" class="btn-barra oculto" id="btn-cuenta">Mi cuenta</button>
-    </div>
-  </header>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra" data-tema="normago"><div class="barra-in"><a class="barra-logo" href="https://flexgogroup.com/" aria-label="FlexGo Group, inicio"><img src="img/flexgo/logo-flexgo.webp" width="299" height="62" alt="FlexGo Group"></a><nav class="barra-nav" id="barra-nav" aria-label="Principal"><a href="https://flexgogroup.com/">Inicio</a><div class="ms ms-actual" data-corte="900"><button type="button" class="ms-boton" aria-expanded="false" aria-controls="ms-panel">Servicios <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="ms-panel" id="ms-panel"><a class="ms-item" href="https://flexgogroup.com/elio.html"><span class="ms-ico ms-ico--logo" aria-hidden="true"><img src="img/logos/elio.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><span><strong>Elio</strong><small>Tu asistente de IA para estudiar, investigar y trabajar</small></span></a><a class="ms-item" href="https://flexgogroup.com/eleva.html"><span class="ms-ico ms-ico--logo" aria-hidden="true"><img src="img/logos/eleva.svg" width="32" height="32" alt="" loading="lazy" decoding="async"></span><span><strong>Eleva</strong><small>Educación en tecnología e IA (próximamente)</small></span></a><a class="ms-item" href="https://flexgogroup.com/kivo.html"><span class="ms-ico ms-ico--logo" aria-hidden="true"><img src="img/logos/kivo.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><span><strong>Kivo Agentes</strong><small>Agentes con tecnología neuronal que atienden a tus clientes a toda hora</small></span></a><a class="ms-item" href="https://logrin.flexgogroup.com/"><span class="ms-ico ms-ico--logo" aria-hidden="true"><img src="img/logos/logrin.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><span><strong>Logrin Negocio</strong><small>Ventas, inventario, clientes y cobros en un solo lugar</small></span></a><a class="ms-item" href="https://flexgogroup.com/creago.html"><span class="ms-ico ms-ico--logo" aria-hidden="true"><img src="img/logos/creago.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><span><strong>CreaGo</strong><small>Contenido para redes con IA y la voz de tu marca</small></span></a><a class="ms-item" href="./" aria-current="page"><span class="ms-ico ms-ico--logo" aria-hidden="true"><img src="img/logos/normago.webp" width="32" height="32" alt="" loading="lazy" decoding="async"></span><span><strong>NormaGo <em class="ms-beta">Beta</em></strong><small>Inteligencia artificial jurídica del Perú, con la fuente oficial a la vista</small></span></a><a class="ms-item" href="https://logrin.flexgogroup.com/?mercadito"><span class="ms-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span><strong>Mi Mercadito</strong><small>Tu tienda en línea para compartir por WhatsApp</small></span></a><a class="ms-item" href="https://flexgogroup.com/paginas-web.html"><span class="ms-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M3 8h18"/></svg></span><span><strong>Páginas web</strong><small>Webs y landing pages listas para Google</small></span></a><a class="ms-todos" href="https://flexgogroup.com/#servicios">Ver todos los servicios →</a></div></div><a href="https://flexgogroup.com/nosotros.html">Nosotros</a><a href="#preguntas">Preguntas</a><a href="https://flexgogroup.com/noticias.html">Noticias</a><a href="https://flexgogroup.com/contacto.html">Contacto</a></nav><a class="barra-cta" href="chat.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg><span>Pregúntale a Norma</span></a><button class="barra-menu" type="button" aria-controls="barra-nav" aria-expanded="false" aria-label="Abrir menú"><span></span><span></span></button></div></header>
 
-  <main>
-    <section class="inicio" aria-labelledby="titulo">
-      <h1 id="titulo">¿Qué investigamos hoy?</h1>
-      <p class="sub" id="lema">Tu inteligencia artificial especializada en derecho.</p>
-
-      <section class="chat" aria-label="Chat con Norma">
-        <div id="zona-chat">
-          <div id="mensajes" aria-live="polite">
-            <div class="msj ia bienvenida" id="vacio">
-              <img class="avatar" src="img/isotipo-256.png" width="40" height="40" alt="">
-              <div class="cuerpo">
-                <span class="quien">Norma</span>
-                <p>Hola, soy Norma, la inteligencia artificial jurídica de NormaGo by FlexGo Group.</p>
-                <p>Puedo ayudarte a investigar, comprender normas y desarrollar argumentos jurídicos, con fuentes oficiales.</p>
-                <p><strong>¿Qué investigamos hoy?</strong></p>
-              </div>
-            </div>
-          </div>
-          <form class="escribir" id="formulario">
-            <label class="solo-lectores" for="pregunta">Tu consulta jurídica</label>
-            <textarea id="pregunta" rows="1" maxlength="4000" placeholder="Consulta, investiga o analiza un tema jurídico..."></textarea>
-            <button type="submit" id="enviar">Enviar</button>
-          </form>
-          <div class="herramientas">
-            <button type="button" disabled>Adjuntar documentos <span class="pronto-tag">Muy pronto</span></button>
-            <button type="button" id="ver-fuentes" aria-expanded="false" aria-controls="lista-fuentes">Fuentes jurídicas</button>
-          </div>
-          <p class="lista-fuentes oculto" id="lista-fuentes">Norma busca solo en fuentes oficiales: El Peruano, SPIJ (acceso libre), Congreso, Tribunal Constitucional, Poder Judicial, Indecopi, SUNAT, Tribunal Fiscal, SUNARP, SUNAFIL, SERVIR, gob.pe y organismos internacionales oficiales (Corte IDH, OEA, ONU y CIADI).</p>
-          <div class="accesos" aria-label="Accesos rápidos">
-            <button type="button" data-plantilla="Investiga la jurisprudencia sobre ">Investigar jurisprudencia</button>
-            <button type="button" data-plantilla="Explícame qué dice y cómo se aplica la norma sobre ">Comprender una norma</button>
-            <button type="button" data-plantilla="Ayúdame a desarrollar argumentos y contraargumentos sobre ">Desarrollar argumentos</button>
-            <button type="button" data-plantilla="Quiero estudiar este tema jurídico: ">Estudiar un tema jurídico</button>
-            <button type="button" disabled>Analizar un documento <span class="pronto-tag">Muy pronto</span></button>
-            <button type="button" disabled>Redactar un escrito <span class="pronto-tag">Muy pronto</span></button>
-          </div>
-          <p class="pie-chat"><span id="restantes"></span> NormaGo puede cometer errores. Verifica las fuentes jurídicas relevantes. Beta gratis: 5 consultas al día por persona. No escribas nombres, DNI ni datos de tus clientes. No guardamos tus conversaciones: si recargas la página, se borran.</p>
-        </div>
-      </section>
-    </section>
-
-    <section class="mensaje" aria-label="Qué es NormaGo">
-      <p class="tres">Investiga. Comprende. <span>Argumenta.</span></p>
-      <div class="regla">
-        <strong>Inteligencia con fundamento.</strong>
-        Norma no inventa normas, artículos ni casaciones. Cada dato que cita trae el enlace a su fuente oficial; si no encuentra una, te lo dice, y lo que mencione una norma sin fuente se marca con ⚠️. La tecnología no reemplaza tu criterio jurídico: lo potencia.
-      </div>
-    </section>
-
-    <h2>Qué hace NormaGo y qué viene</h2>
-    <div class="funciones">
-      <div class="funcion"><em id="etiqueta-consultas">Beta</em><b>Consultas con fuente oficial</b><span>Normas y jurisprudencia explicadas, con el enlace oficial de cada dato.</span></div>
-      <div class="funcion"><em>Muy pronto</em><b>Análisis de documentos (PDF)</b><span>Sube un expediente o contrato y pregunta sobre él, con la página exacta.</span></div>
-      <div class="funcion"><em>Muy pronto</em><b>Redacción jurídica</b><span>Borradores de demandas, recursos, cartas notariales y contratos con modelos revisados.</span></div>
-      <div class="funcion"><em>Muy pronto</em><b>Modo Académico y Profesional</b><span>Explicaciones didácticas para estudiar o análisis técnico para ejercer.</span></div>
-      <div class="funcion"><em>Muy pronto</em><b>Cuentas, historial y proyectos</b><span>Tus investigaciones ordenadas, con contraseña, cifradas y borrables.</span></div>
-      <div class="funcion"><em>Muy pronto</em><b>Temas internacionales</b><span>Arbitraje, tratados y sistema interamericano, también con fuente oficial.</span></div>
-    </div>
-
-    <p class="aviso-legal"><strong>Aviso legal.</strong> NormaGo es una plataforma de inteligencia artificial especializada en información jurídica. Sus respuestas tienen carácter informativo, académico y de apoyo profesional. No constituyen asesoramiento legal personalizado ni sustituyen el criterio de un abogado habilitado. Verifica la exactitud, vigencia y aplicabilidad de las fuentes antes de tomar decisiones jurídicas.</p>
-  </main>
-
-  <footer>
+<main id="contenido" class="ng-main">
+<section class="ng-hero" aria-labelledby="ng-titulo">
+  <div class="ng-fondo" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="ng-wrap ng-hero-grid">
     <div>
-      <p class="eslogan">El derecho, ahora más inteligente.</p>
-      <span>NormaGo by FlexGo Group · Una inteligencia artificial de FlexGo Group · Tarapoto, Perú</span>
+      <picture><source srcset="img/normago-imagotipo.webp" type="image/webp"><img class="ng-logo" src="img/normago-imagotipo.png" width="760" height="206" alt="NormaGo by FlexGo Group, inteligencia artificial jurídica"></picture>
+      <h1 id="ng-titulo">El derecho, <em>ahora más inteligente.</em></h1>
+      <p class="ng-lead">Investiga, comprende y argumenta con Norma, la inteligencia artificial jurídica de FlexGo Group. Busca en fuentes oficiales del Perú y te muestra de dónde sale cada dato.</p>
+      <div class="ng-acciones">
+        <a class="ng-btn principal" href="chat.html">Comenzar a investigar <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <a class="ng-btn borde" href="#que-hace">Conoce NormaGo</a>
+      </div>
+      <p class="ng-nota">Beta gratis: 5 consultas al día por persona. No sustituye el criterio de un abogado habilitado.</p>
     </div>
-    <nav aria-label="Enlaces legales"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="legal/cookies.html">Cookies</a><a href="https://flexgogroup.com/">flexgogroup.com</a></nav>
-  </footer>
-</div>
+    <div class="ng-vidrio ng-muestra" aria-label="Ejemplo ilustrativo de una conversación con Norma">
+      <span class="ng-etiqueta">Ejemplo ilustrativo</span>
+      <div class="ng-muestra-cab"><img src="img/isotipo-256.png" width="40" height="40" alt=""><div><b>Norma</b><small>Inteligencia artificial jurídica</small></div></div>
+      <p class="ng-burbuja ia">Hola, soy Norma. ¿Qué investigamos hoy?</p>
+      <div class="ng-chips" aria-hidden="true"><span>Investigar jurisprudencia</span><span>Comprender una norma</span><span>Desarrollar argumentos</span></div>
+      <p class="ng-burbuja yo">¿Qué dice el Tribunal Constitucional sobre el despido arbitrario?</p>
+      <p class="ng-burbuja ia">Lo busco solo en fuentes oficiales y te muestro el enlace de cada dato. Si no encuentro una fuente oficial, te lo digo.</p>
+      <div class="ng-fuente" aria-hidden="true"><span>Fuentes oficiales</span><b>[1]</b> tc.gob.pe · <b>[2]</b> elperuano.pe</div>
+    </div>
+  </div>
+</section>
+
+<section class="ng-oscuro ng-eslogan" aria-label="Esencia de NormaGo">
+  <div class="ng-wrap"><h2>Inteligencia <span>con fundamento.</span></h2><p>La tecnología no reemplaza tu criterio jurídico. Lo potencia.</p></div>
+</section>
+
+<section class="ng-sec" id="que-hace" aria-labelledby="ng-hace">
+  <div class="ng-wrap ng-centro">
+    <p class="ng-rotulo">Qué hace NormaGo</p>
+    <h2 class="ng-titulo" id="ng-hace">Investiga. Comprende. <span class="ng-deg">Argumenta.</span></h2>
+    <p class="ng-lead">Empezamos con lo más importante: respuestas jurídicas con su fuente oficial. Lo demás llega paso a paso.</p>
+  </div>
+  <div class="ng-wrap ng-grid tres">
+    <article class="ng-card"><span class="ng-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></span><h3>Consultas con fuente oficial</h3><p>Normas y jurisprudencia explicadas, con el enlace oficial de cada dato. Lo que no tiene fuente se marca con ⚠️.</p><span class="ng-estado activo">Beta</span></article>
+    <article class="ng-card"><span class="ng-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><h3>Análisis de documentos</h3><p>Sube un expediente o un contrato y pregunta sobre él, con la página exacta. Privado y borrable.</p><span class="ng-estado">Muy pronto</span></article>
+    <article class="ng-card"><span class="ng-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><h3>Redacción jurídica</h3><p>Borradores de demandas, recursos, cartas notariales y contratos con modelos revisados.</p><span class="ng-estado">Muy pronto</span></article>
+    <article class="ng-card"><span class="ng-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 12 4l9 5-9 5-9-5Z"/><path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/></svg></span><h3>Modo Académico y Profesional</h3><p>Explicaciones didácticas para estudiar, o análisis técnico para ejercer.</p><span class="ng-estado">Muy pronto</span></article>
+    <article class="ng-card"><span class="ng-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>Cuentas, historial y proyectos</h3><p>Tu perfil y tus investigaciones ordenadas, con contraseña y borrables cuando quieras.</p><span class="ng-estado">Muy pronto</span></article>
+    <article class="ng-card"><span class="ng-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><h3>Temas internacionales</h3><p>Arbitraje, tratados y sistema interamericano, también con fuente oficial.</p><span class="ng-estado">Muy pronto</span></article>
+  </div>
+</section>
+
+<section class="ng-sec claro" id="como-funciona" aria-labelledby="ng-como">
+  <div class="ng-wrap ng-centro">
+    <p class="ng-rotulo">Cómo funciona</p>
+    <h2 class="ng-titulo" id="ng-como">De tu pregunta a una respuesta con fundamento</h2>
+  </div>
+  <ol class="ng-wrap ng-pasos">
+    <li class="ng-vidrio"><span>1</span><h3>Pregunta</h3><p>Escribe tu consulta en forma general: «mi cliente», «la empresa demandada». No escribas nombres ni DNI.</p></li>
+    <li class="ng-vidrio"><span>2</span><h3>Norma investiga</h3><p>Busca solo en fuentes oficiales del Perú y ordena la respuesta: respuesta directa, fundamento, análisis y limitaciones.</p></li>
+    <li class="ng-vidrio"><span>3</span><h3>Tú verificas</h3><p>Cada dato trae el enlace a su fuente oficial. Revísalo y decide con tu criterio profesional.</p></li>
+  </ol>
+</section>
+
+<section class="ng-sec" id="fuentes" aria-labelledby="ng-fuentes">
+  <div class="ng-wrap ng-centro">
+    <p class="ng-rotulo">Confianza</p>
+    <h2 class="ng-titulo" id="ng-fuentes">Solo fuentes oficiales. Nada inventado.</h2>
+    <p class="ng-lead">Norma no inventa normas, artículos, casaciones ni expedientes. Si no encuentra una fuente oficial, te lo dice.</p>
+  </div>
+  <ul class="ng-wrap ng-fuentes" aria-label="Fuentes oficiales donde busca Norma"><li>El Peruano</li><li>SPIJ (acceso libre)</li><li>Congreso</li><li>Tribunal Constitucional</li><li>Poder Judicial</li><li>Indecopi</li><li>SUNAT</li><li>Tribunal Fiscal</li><li>SUNARP</li><li>SUNAFIL</li><li>SERVIR</li><li>Corte IDH · OEA · ONU · CIADI</li></ul>
+  <div class="ng-wrap ng-grid tres">
+    <article class="ng-card"><span class="ng-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><h3>Cada dato con su enlace</h3><p>Las fuentes salen de una búsqueda real en páginas del Estado y de organismos oficiales.</p></article>
+    <article class="ng-card"><span class="ng-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V7Z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Norma, análisis y límites</h3><p>Distingue entre la norma, la jurisprudencia y su propio análisis, y reconoce lo que falta confirmar.</p></article>
+    <article class="ng-card"><span class="ng-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>Tu privacidad primero</h3><p>No guardamos tus consultas ni las respuestas. Cumplimos la Ley 29733 de Protección de Datos Personales.</p></article>
+  </div>
+</section>
+
+<section class="ng-sec claro" id="para-quien" aria-labelledby="ng-quien">
+  <div class="ng-wrap ng-centro">
+    <p class="ng-rotulo">Para quién es</p>
+    <h2 class="ng-titulo" id="ng-quien">Tu criterio. Nuestra inteligencia.</h2>
+  </div>
+  <div class="ng-wrap ng-grid tres">
+    <article class="ng-card"><span class="ng-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2Z"/><path d="M8 7h6"/></svg></span><h3>Estudiantes de derecho</h3><p>Aprende derecho de otra manera: normas explicadas, con su fuente para estudiar mejor.</p></article>
+    <article class="ng-card"><span class="ng-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><h3>Abogados</h3><p>Potencia tu investigación: menos tiempo buscando, más tiempo analizando.</p></article>
+    <article class="ng-card"><span class="ng-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span><h3>Docentes y empresas</h3><p>Una nueva forma de enseñar, investigar y comprender el derecho que impacta en tu organización.</p></article>
+  </div>
+</section>
+
+<section class="ng-sec" id="planes" aria-labelledby="ng-planes">
+  <div class="ng-wrap ng-centro">
+    <p class="ng-rotulo">Planes</p>
+    <h2 class="ng-titulo" id="ng-planes">Empieza gratis hoy</h2>
+    <p class="ng-lead">La beta es gratis. Los planes de pago llegarán muy pronto, siempre con cupos claros.</p>
+  </div>
+  <div class="ng-wrap ng-grid cuatro">
+    <article class="ng-card ng-plan destacado"><h3>Free</h3><p>Consultas con fuente oficial: 5 al día por persona.</p><span class="ng-estado activo">Disponible en beta</span><a class="ng-btn principal" href="chat.html">Comenzar</a></article>
+    <article class="ng-card ng-plan"><h3>Estudiante</h3><p>Modo académico, documentos y más consultas.</p><span class="ng-estado">Muy pronto</span></article>
+    <article class="ng-card ng-plan"><h3>Pro</h3><p>Investigación avanzada, redacción, documentos y proyectos.</p><span class="ng-estado">Muy pronto</span></article>
+    <article class="ng-card ng-plan"><h3>Enterprise</h3><p>Universidades, estudios jurídicos, equipos y empresas.</p><span class="ng-estado">Muy pronto</span></article>
+  </div>
+</section>
+
+<section class="ng-sec claro" id="preguntas" aria-labelledby="ng-faq">
+  <div class="ng-wrap ng-centro"><p class="ng-rotulo">Preguntas frecuentes</p><h2 class="ng-titulo" id="ng-faq">Lo que quieres saber</h2></div>
+  <div class="ng-wrap ng-faq">
+    <details><summary>¿Qué es NormaGo?</summary><p>NormaGo es la inteligencia artificial jurídica de FlexGo Group, diseñada para facilitar la investigación, el aprendizaje, la comprensión y el análisis del derecho. Su asistente se llama Norma.</p></details>
+    <details><summary>¿NormaGo reemplaza a un abogado?</summary><p>No. Sus respuestas tienen carácter informativo, académico y de apoyo profesional. No constituyen asesoramiento legal personalizado ni sustituyen el criterio de un abogado habilitado.</p></details>
+    <details><summary>¿De dónde salen las respuestas?</summary><p>Norma busca solo en fuentes oficiales del Perú (El Peruano, SPIJ, Congreso, Tribunal Constitucional, Poder Judicial, Indecopi, SUNAT, SUNARP, SUNAFIL, SERVIR y otras) y muestra el enlace de cada dato. Si no encuentra una fuente oficial, lo dice.</p></details>
+    <details><summary>¿Guardan mis consultas?</summary><p>No. Tus consultas y las respuestas no se guardan en nuestro servidor: la conversación vive solo en tu navegador. Igual, te pedimos no escribir datos personales de tus clientes.</p></details>
+    <details><summary>¿Cuánto cuesta?</summary><p>Durante la beta es gratis, con 5 consultas al día por persona. Los planes Estudiante, Pro y Enterprise llegarán muy pronto.</p></details>
+  </div>
+</section>
+
+<section class="ng-sec" aria-label="Comenzar">
+  <div class="ng-wrap"><div class="ng-oscuro ng-final"><img src="img/isotipo-256.png" width="72" height="72" alt=""><h2>El derecho tiene una nueva inteligencia.</h2><p>¿Qué investigamos hoy?</p><a class="ng-btn principal" href="chat.html">Pregúntale a Norma</a></div></div>
+</section>
+
+<p class="ng-wrap ng-aviso"><strong>Aviso legal.</strong> NormaGo es una plataforma de inteligencia artificial especializada en información jurídica. Sus respuestas tienen carácter informativo, académico y de apoyo profesional. No constituyen asesoramiento legal personalizado ni sustituyen el criterio de un abogado habilitado. Verifica la exactitud, vigencia y aplicabilidad de las fuentes antes de tomar decisiones jurídicas.</p>
+</main>
+
+<footer class="pie" data-tema="normago"><div class="pie-in"><div class="pie-grid"><div class="pie-marca"><a href="https://flexgogroup.com/" aria-label="FlexGo Group, inicio"><img src="img/flexgo/logo-flexgo.webp" width="299" height="62" alt="FlexGo Group" loading="lazy"></a><p>Tecnología que te impulsa.</p><p><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/></svg>Tarapoto, San Martín, Perú</p><div class="pie-redes"><a href="https://web.facebook.com/flexgo.pe/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h-3a4 4 0 0 0-4 4v4H5v3h3v8h4v-8h4l1-3h-5V7c0-1 1-1 3-1Z"/></svg>Facebook ↗</a><a href="https://www.instagram.com/flexgo.group/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg>Instagram ↗</a></div></div><div class="pie-col"><h2>Productos</h2><a href="https://flexgogroup.com/elio.html"><img class="pie-logo" src="img/logos/elio.webp" width="20" height="20" alt="" loading="lazy" decoding="async">Elio</a><a href="https://flexgogroup.com/eleva.html"><img class="pie-logo" src="img/logos/eleva.svg" width="20" height="20" alt="" loading="lazy" decoding="async">Eleva</a><a href="https://flexgogroup.com/kivo.html"><img class="pie-logo" src="img/logos/kivo.webp" width="20" height="20" alt="" loading="lazy" decoding="async">Kivo Agentes</a><a href="https://logrin.flexgogroup.com/"><img class="pie-logo" src="img/logos/logrin.webp" width="20" height="20" alt="" loading="lazy" decoding="async">Logrin Negocio</a><a href="https://flexgogroup.com/creago.html"><img class="pie-logo" src="img/logos/creago.webp" width="20" height="20" alt="" loading="lazy" decoding="async">CreaGo</a><a href="./" aria-current="page"><img class="pie-logo" src="img/logos/normago.webp" width="20" height="20" alt="" loading="lazy" decoding="async">NormaGo</a><a href="https://logrin.flexgogroup.com/?mercadito"><svg class="pie-logo pie-logo--ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Mi Mercadito</a></div><div class="pie-col"><h2>Empresa</h2><a href="https://flexgogroup.com/nosotros.html">Nosotros</a><a href="https://flexgogroup.com/#servicios">Servicios</a><a href="https://flexgogroup.com/#proceso">Cómo trabajamos</a><a href="https://flexgogroup.com/#preguntas">Preguntas frecuentes</a><a href="https://flexgogroup.com/noticias.html">Noticias</a><a href="https://flexgogroup.com/tarapoto.html">FlexGo en Tarapoto</a><a href="https://flexgogroup.com/aliados.html">Sé nuestro aliado</a></div><div class="pie-col"><h2>Contacto</h2><a href="https://wa.me/51917952528?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20NormaGo." target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>WhatsApp +51 917 952 528</a><a href="mailto:contacto@flexgogroup.com"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 6 10 7L22 6"/></svg>contacto@flexgogroup.com</a><a href="aviso-legal.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0Zm10 0-3 7a3 3 0 0 0 6 0Z"/></svg>Aviso legal de NormaGo</a><a href="privacidad.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5Z M14 2v6h5 M8 12h8m-8 4h8"/></svg>Política de privacidad</a><a href="legal/cookies.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5A9 9 0 1 1 11.5 3a3 3 0 0 0 3.5 3.5 3 3 0 0 0 3.5 3.5 3 3 0 0 0 2.5 2.5Z"/><path d="M8.5 9.5h.01M15 15h.01M9 15.5h.01M12 12h.01"/></svg>Política de cookies</a></div></div><p class="pie-copy">© 2026 FlexGo. Todos los derechos reservados. NormaGo by FlexGo Group · El derecho, ahora más inteligente.</p></div></footer>
+
 <div id="aviso-cookies" class="aviso-cookies oculto" role="region" aria-label="Aviso legal y de cookies">
   <span>NormaGo ofrece información jurídica con fines informativos y de apoyo; no sustituye a un abogado habilitado. No usamos cookies de publicidad ni de analítica. <a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="legal/cookies.html">Cookies</a></span>
   <button type="button" id="cookies-ok">Entendido</button>
 </div>
-<dialog id="dlg-cuenta" aria-labelledby="dlg-titulo">
-  <button type="button" class="cerrar" aria-label="Cerrar">×</button>
-
-  <form id="form-entrar" data-vista="entrar" novalidate>
-    <h2 id="dlg-titulo">Inicia sesión en NormaGo</h2>
-    <label for="ent-correo">Correo</label>
-    <input id="ent-correo" type="email" autocomplete="email" required>
-    <label for="ent-clave">Contraseña</label>
-    <div class="clave"><input id="ent-clave" type="password" autocomplete="current-password" required><button type="button" class="ojo" aria-label="Mostrar contraseña" aria-pressed="false">Ver</button></div>
-    <p class="aviso-form" role="alert"></p>
-    <button type="submit" class="principal">Entrar</button>
-    <p class="enlaces"><button type="button" data-ir="olvido">Olvidé mi contraseña</button> · <button type="button" data-ir="registro">Crea tu cuenta</button></p>
-  </form>
-
-  <form id="form-registro" data-vista="registro" class="oculto" novalidate>
-    <h2>Crea tu cuenta</h2>
-    <p class="nota">Comienza tu experiencia con NormaGo. La beta es gratis: 5 consultas al día.</p>
-    <label for="reg-nombre">Nombre</label>
-    <input id="reg-nombre" type="text" autocomplete="name" maxlength="80" required>
-    <label for="reg-correo">Correo</label>
-    <input id="reg-correo" type="email" autocomplete="email" required>
-    <label for="reg-clave">Contraseña</label>
-    <div class="clave"><input id="reg-clave" type="password" autocomplete="new-password" minlength="12" required><button type="button" class="ojo" aria-label="Mostrar contraseña" aria-pressed="false">Ver</button></div>
-    <div class="fuerza" data-para="reg-clave" aria-live="polite"><div class="fuerza-barra"><i></i></div><small></small></div>
-    <label for="reg-perfil">¿Cuál es tu perfil? <span class="nota">(Norma ajusta la profundidad de sus respuestas)</span></label>
-    <select id="reg-perfil"></select>
-    <label class="check"><input id="reg-datos" type="checkbox" required> <span>Acepto la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> y el tratamiento de mis datos para usar NormaGo. <span class="nota">(obligatorio)</span></span></label>
-    <label class="check"><input id="reg-comunica" type="checkbox"> <span>Quiero recibir novedades de NormaGo por correo. <span class="nota">(opcional)</span></span></label>
-    <p class="aviso-form" role="alert"></p>
-    <button type="submit" class="principal">Crear cuenta</button>
-    <p class="enlaces"><button type="button" data-ir="entrar">Ya tengo cuenta</button></p>
-  </form>
-
-  <form id="form-olvido" data-vista="olvido" class="oculto" novalidate>
-    <h2>Recupera tu contraseña</h2>
-    <label for="olv-correo">Correo de tu cuenta</label>
-    <input id="olv-correo" type="email" autocomplete="email" required>
-    <p class="aviso-form" role="alert"></p>
-    <button type="submit" class="principal">Enviar enlace</button>
-    <p class="enlaces"><button type="button" data-ir="entrar">Volver</button></p>
-  </form>
-
-  <form id="form-nueva" data-vista="nueva" class="oculto" novalidate>
-    <h2>Crea tu nueva contraseña</h2>
-    <label for="nue-clave">Nueva contraseña</label>
-    <div class="clave"><input id="nue-clave" type="password" autocomplete="new-password" minlength="12" required><button type="button" class="ojo" aria-label="Mostrar contraseña" aria-pressed="false">Ver</button></div>
-    <div class="fuerza" data-para="nue-clave" aria-live="polite"><div class="fuerza-barra"><i></i></div><small></small></div>
-    <p class="aviso-form" role="alert"></p>
-    <button type="submit" class="principal">Guardar contraseña</button>
-  </form>
-
-  <div data-vista="bienvenida" class="oculto">
-    <h2>¡Tu cuenta está lista!</h2>
-    <p>Bienvenida o bienvenido a NormaGo. Norma ajustará sus respuestas a tu perfil.</p>
-    <p><strong>¿Qué investigamos hoy?</strong></p>
-    <button type="button" class="principal" onclick="this.closest('dialog').close()">Comenzar a investigar</button>
-  </div>
-
-  <div data-vista="cuenta" class="oculto">
-    <h2>Mi cuenta</h2>
-    <p class="nota"><span id="cta-correo"></span> · Plan: <span id="cta-plan"></span></p>
-    <form id="form-cuenta" novalidate>
-      <label for="cta-perfil">Perfil</label>
-      <select id="cta-perfil"></select>
-      <label class="check"><input id="cta-comunica" type="checkbox"> <span>Recibir novedades de NormaGo por correo</span></label>
-      <p class="aviso-form" role="alert"></p>
-      <button type="submit" class="principal">Guardar</button>
-    </form>
-    <p class="enlaces"><button type="button" id="btn-salir">Cerrar sesión</button> · <button type="button" data-ir="borrar">Borrar mi cuenta</button></p>
-  </div>
-
-  <form id="form-borrar" data-vista="borrar" class="oculto" novalidate>
-    <h2>Borrar mi cuenta</h2>
-    <p>Se borran tu cuenta y tu perfil de forma definitiva. No guardamos tus conversaciones. Esta acción no se puede deshacer.</p>
-    <label for="bor-confirma">Escribe <strong>BORRAR</strong> para confirmar</label>
-    <input id="bor-confirma" type="text" autocomplete="off">
-    <p class="aviso-form" role="alert"></p>
-    <button type="submit" class="peligro">Borrar mi cuenta</button>
-    <p class="enlaces"><button type="button" data-ir="cuenta">Cancelar</button></p>
-  </form>
-</dialog>
-<script src="config.js?v=2"></script>
-<script src="cuenta.js?v=1"></script>
-<script src="app.js?v=11"></script>
+<script src="js/menu-servicios.js?v=1"></script>
+<script src="js/barra.js?v=1"></script>
+<script src="js/portada.js?v=1"></script>
 </body>
 </html>
