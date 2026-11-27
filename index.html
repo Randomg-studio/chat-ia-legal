@@ -3,66 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chat IA Legal · FlexGo Group</title>
-<meta name="description" content="Chat de IA para abogados del Perú que responde solo con fuentes oficiales. Versión beta de FlexGo Group.">
-<link rel="stylesheet" href="estilo.css?v=2">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23d8b56a'/><text x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%231a1405'>§</text></svg>">
+<title>NormaGo · Inteligencia artificial jurídica</title>
+<meta name="description" content="NormaGo by FlexGo Group: inteligencia artificial jurídica del Perú. Investiga en fuentes oficiales y muestra de dónde sale cada dato. El derecho, ahora más inteligente.">
+<link rel="stylesheet" href="estilo.css?v=3">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23102449'/><text x='32' y='44' font-family='Inter,Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%233FC8F4'>N</text></svg>">
 </head>
 <body>
 <div class="envoltura">
   <header class="barra">
-    <a class="marca" href="./">
-      <span class="sello">§</span>
-      <span><b>Chat IA Legal</b><small>by FlexGo Group</small></span>
+    <a class="marca" href="./" aria-label="NormaGo by FlexGo Group">
+      <b>Norma<span>Go</span></b><small>by FlexGo Group</small>
     </a>
     <span class="etiqueta">Beta</span>
   </header>
 
-  <section class="portada">
-    <h1>Consultas legales del Perú, <em>con la fuente oficial</em> a la vista.</h1>
-    <p id="lema">Un chat de IA para abogados. Busca en páginas oficiales del Estado peruano y te muestra de dónde sale cada dato, para que lo revises antes de usarlo.</p>
-    <div class="regla">
-      <span aria-hidden="true">⚖️</span>
-      <span><strong>Nuestra regla:</strong> no inventamos normas, artículos ni casaciones. Si no encontramos una fuente oficial, te lo decimos. Lo que mencione una norma sin fuente se marca con ⚠️.</span>
-    </div>
-  </section>
+  <main>
+    <section class="inicio" aria-label="Consulta">
+      <h1>¿Qué investigamos hoy?</h1>
+      <p class="sub" id="lema">Tu inteligencia artificial especializada en derecho. Investiga en fuentes oficiales del Perú y te muestra de dónde sale cada dato.</p>
 
-  <section class="chat" aria-label="Chat">
-    <div class="chat-cabeza">
-      <span><b>Consulta</b> · busca en El Peruano, SPIJ, Congreso, TC, Poder Judicial, Indecopi, SUNAT, Tribunal Fiscal y SUNARP</span>
-      <span id="restantes"></span>
-    </div>
-    <div id="zona-chat">
-      <div id="mensajes" aria-live="polite">
-        <div class="vacio" id="vacio">
-          Escribe tu consulta. Por ejemplo:
-          <div class="ejemplos">
-            <button type="button">¿Qué plazo hay para apelar una sentencia en un proceso civil?</button>
-            <button type="button">¿Qué requisitos tiene una carta notarial de resolución de contrato?</button>
-            <button type="button">¿Qué dice el Tribunal Constitucional sobre el despido arbitrario?</button>
+      <section class="chat" aria-label="Chat con Norma">
+        <div id="zona-chat">
+          <div id="mensajes" aria-live="polite">
+            <div class="vacio" id="vacio">
+              <div class="msj ia bienvenida">
+                <span class="quien">Norma</span>
+                <p>Hola, soy Norma, la inteligencia artificial jurídica de NormaGo by FlexGo Group.</p>
+                <p>Puedo ayudarte a investigar, comprender normas y desarrollar argumentos jurídicos, con fuentes oficiales.</p>
+                <p><strong>¿Qué investigamos hoy?</strong></p>
+              </div>
+            </div>
           </div>
+          <form class="escribir" id="formulario">
+            <textarea id="pregunta" rows="1" maxlength="4000" placeholder="Consulta, investiga o analiza un tema jurídico…" aria-label="Tu consulta"></textarea>
+            <button type="submit" id="enviar">Enviar</button>
+          </form>
+          <div class="accesos" aria-label="Accesos rápidos">
+            <button type="button" data-plantilla="Investiga la jurisprudencia sobre ">Investigar jurisprudencia</button>
+            <button type="button" data-plantilla="Explícame qué dice y cómo se aplica la norma sobre ">Comprender una norma</button>
+            <button type="button" data-plantilla="Ayúdame a desarrollar argumentos y contraargumentos sobre ">Desarrollar argumentos</button>
+            <button type="button" data-plantilla="Quiero estudiar este tema jurídico: ">Estudiar un tema jurídico</button>
+            <button type="button" disabled>Analizar un documento <em>Muy pronto</em></button>
+            <button type="button" disabled>Redactar un escrito <em>Muy pronto</em></button>
+          </div>
+          <p class="pie-chat"><span id="restantes"></span> NormaGo puede cometer errores. Verifica la información jurídica relevante. Beta gratis: 5 consultas al día por persona. No escribas nombres, DNI ni datos de tus clientes. No guardamos tus conversaciones: si recargas la página, se borran.</p>
         </div>
-      </div>
-      <form class="escribir" id="formulario">
-        <textarea id="pregunta" rows="1" maxlength="4000" placeholder="Escribe tu consulta legal…" aria-label="Tu consulta"></textarea>
-        <button type="submit" id="enviar">Consultar</button>
-      </form>
-      <p class="pie-chat">Beta gratis: 5 consultas al día por persona. Apoya al abogado y no reemplaza su criterio. No escribas nombres, DNI ni datos de tus clientes. En la beta no guardamos tus conversaciones: si recargas la página, se borran.</p>
-    </div>
-  </section>
+      </section>
+    </section>
 
-  <h2>Qué hace y qué viene</h2>
-  <div class="funciones">
-    <div class="funcion"><em id="etiqueta-consultas">Beta</em><b>Consultas con fuente oficial</b><span>Respuestas con enlaces a la página oficial de donde sale cada dato.</span></div>
-    <div class="funcion"><em>Muy pronto</em><b>Redacción de escritos</b><span>Demandas, contestaciones, recursos, cartas notariales y contratos con modelos revisados.</span></div>
-    <div class="funcion"><em>Muy pronto</em><b>Análisis de expedientes (PDF)</b><span>Sube un expediente y pregunta sobre él, con la página exacta.</span></div>
-    <div class="funcion"><em>Muy pronto</em><b>Plazos y calendario</b><span>Cálculo de plazos en días hábiles con recordatorios.</span></div>
-    <div class="funcion"><em>Muy pronto</em><b>Casos con contraseña</b><span>Cada expediente en su espacio privado, cifrado y borrable.</span></div>
-    <div class="funcion"><em>Muy pronto</em><b>Temas internacionales</b><span>Arbitraje, tratados y sistema interamericano, también con fuente oficial.</span></div>
-  </div>
+    <section class="mensaje">
+      <p class="tres">Investiga. Comprende. Argumenta.</p>
+      <div class="regla">
+        <strong>Inteligencia con fundamento.</strong>
+        Norma busca solo en fuentes oficiales: El Peruano, SPIJ, Congreso, Tribunal Constitucional, Poder Judicial, Indecopi, SUNAT, Tribunal Fiscal, SUNARP, SUNAFIL y SERVIR. No inventa normas, artículos ni casaciones: si no encuentra una fuente oficial, te lo dice, y lo que mencione una norma sin fuente se marca con ⚠️.
+      </div>
+    </section>
+
+    <h2>Qué hace NormaGo y qué viene</h2>
+    <div class="funciones">
+      <div class="funcion"><em id="etiqueta-consultas">Beta</em><b>Consultas con fuente oficial</b><span>Normas y jurisprudencia explicadas, con el enlace oficial de cada dato.</span></div>
+      <div class="funcion"><em>Muy pronto</em><b>Análisis de documentos (PDF)</b><span>Sube un expediente o contrato y pregunta sobre él, con la página exacta.</span></div>
+      <div class="funcion"><em>Muy pronto</em><b>Redacción jurídica</b><span>Borradores de demandas, recursos, cartas notariales y contratos con modelos revisados.</span></div>
+      <div class="funcion"><em>Muy pronto</em><b>Modo Académico y Profesional</b><span>Explicaciones didácticas para estudiar o análisis técnico para ejercer.</span></div>
+      <div class="funcion"><em>Muy pronto</em><b>Proyectos e historial</b><span>Tus casos e investigaciones ordenados, con contraseña, cifrados y borrables.</span></div>
+      <div class="funcion"><em>Muy pronto</em><b>Temas internacionales</b><span>Arbitraje, tratados y sistema interamericano, también con fuente oficial.</span></div>
+    </div>
+  </main>
 
   <footer>
-    <span>© 2026 FlexGo Group · Tarapoto, Perú</span>
+    <div>
+      <p class="eslogan">El derecho, ahora más inteligente.</p>
+      <span>NormaGo · Una inteligencia artificial de FlexGo Group · Tarapoto, Perú</span>
+    </div>
     <nav><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="legal/cookies.html">Cookies</a><a href="https://flexgogroup.com/">flexgogroup.com</a></nav>
   </footer>
 </div>
@@ -71,6 +83,6 @@
   <button type="button" id="cookies-ok">Entendido</button>
 </div>
 <script src="config.js?v=2"></script>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

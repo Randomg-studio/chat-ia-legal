@@ -1,73 +1,75 @@
-/* CHAT IA LEGAL by FlexGo Group · estilos beta v1 */
-:root{--fondo:#0b1020;--panel:#121a30;--panel2:#18223d;--linea:rgba(210,190,140,.16);--texto:#eef1f8;--suave:#a3adc4;--oro:#d8b56a;--oro2:#f0d38f;--azul:#5b8cff;--rojo:#ff7a85;--verde:#4fd1a0;--burbuja:#1d2a4a}
-:root[data-theme="light"]{--fondo:#f6f4ef;--panel:#ffffff;--panel2:#f1ede4;--linea:rgba(60,50,20,.14);--texto:#1a1f2e;--suave:#5a6275;--oro:#9a7425;--oro2:#7d5c16;--azul:#2f5fd6;--rojo:#c23644;--verde:#1d8a63;--burbuja:#ebe5d6}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--fondo:#f6f4ef;--panel:#ffffff;--panel2:#f1ede4;--linea:rgba(60,50,20,.14);--texto:#1a1f2e;--suave:#5a6275;--oro:#9a7425;--oro2:#7d5c16;--azul:#2f5fd6;--rojo:#c23644;--verde:#1d8a63;--burbuja:#ebe5d6}}
+/* NORMAGO by FlexGo Group · estilos v3 (paleta B: marino y cian, provisional hasta el manual de marca) */
+:root{--fondo:#0b1628;--panel:#102449;--panel2:#162d55;--linea:rgba(220,231,244,.14);--texto:#eef4fb;--suave:#a9bcd6;--acento:#3FC8F4;--acento-texto:#062033;--marino:#102449;--azul:#203C65;--claro:#DCE7F4;--rojo:#ff8a95;--burbuja:#203C65}
+:root[data-theme="light"]{--fondo:#f4f8fc;--panel:#ffffff;--panel2:#eaf1f9;--linea:rgba(16,36,73,.14);--texto:#102449;--suave:#4c6280;--acento:#0e8fbf;--acento-texto:#ffffff;--burbuja:#DCE7F4;--rojo:#c23644}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--fondo:#f4f8fc;--panel:#ffffff;--panel2:#eaf1f9;--linea:rgba(16,36,73,.14);--texto:#102449;--suave:#4c6280;--acento:#0e8fbf;--acento-texto:#ffffff;--burbuja:#DCE7F4;--rojo:#c23644}}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--fondo);color:var(--texto);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:var(--oro)}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--fondo);color:var(--texto);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--acento)}
 button{font:inherit;cursor:pointer;color:inherit}
 .oculto{display:none!important}
-.envoltura{max-width:980px;margin:0 auto;padding:0 16px}
-header.barra{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid var(--linea)}
-.marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--texto)}
-.sello{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--oro),var(--oro2));color:#1a1405;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:22px}
-.marca b{font-family:Georgia,"Times New Roman",serif;font-size:22px;font-weight:600;letter-spacing:-.01em}
-.marca small{display:block;color:var(--suave);font-size:12px;line-height:1.2}
-.etiqueta{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--oro);border:1px solid var(--linea);border-radius:999px;padding:4px 10px;white-space:nowrap}
-.portada{padding:48px 0 28px}
-.portada h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.02em;max-width:760px}
-.portada h1 em{font-style:italic;color:var(--oro)}
-.portada p{color:var(--suave);font-size:clamp(16px,2vw,19px);max-width:680px;margin-top:16px}
-.regla{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--linea);border-left:3px solid var(--oro);border-radius:14px;padding:14px 16px;margin-top:24px;max-width:760px}
-.regla strong{color:var(--oro)}
-.chat{background:var(--panel);border:1px solid var(--linea);border-radius:20px;margin:12px 0 28px;overflow:hidden}
-.chat-cabeza{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--linea);font-size:14px;color:var(--suave)}
-.chat-cabeza b{color:var(--texto)}
-#mensajes{padding:18px;display:flex;flex-direction:column;gap:16px;min-height:220px;max-height:62vh;overflow-y:auto}
-.vacio{color:var(--suave);font-size:15px}
-.ejemplos{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.ejemplos button{background:var(--panel2);border:1px solid var(--linea);border-radius:999px;padding:8px 14px;font-size:14px;text-align:left}
-.ejemplos button:hover{border-color:var(--oro)}
+.envoltura{max-width:920px;margin:0 auto;padding:0 16px}
+header.barra{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.marca{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:var(--texto)}
+.marca b{font-size:24px;font-weight:700;letter-spacing:-.03em}
+.marca b span{color:var(--acento)}
+.marca small{color:var(--suave);font-size:12px}
+.etiqueta{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acento);border:1px solid var(--linea);border-radius:999px;padding:4px 10px}
+.inicio{padding:40px 0 12px;text-align:center}
+.inicio h1{font-size:clamp(32px,5.5vw,52px);font-weight:700;letter-spacing:-.035em;line-height:1.08}
+.inicio .sub{color:var(--suave);font-size:clamp(16px,2vw,18px);max-width:620px;margin:12px auto 0}
+.chat{background:var(--panel);border:1px solid var(--linea);border-radius:22px;margin:28px 0 8px;overflow:hidden;text-align:left;box-shadow:0 20px 60px rgba(4,12,26,.25)}
+#mensajes{padding:20px;display:flex;flex-direction:column;gap:16px;min-height:200px;max-height:62vh;overflow-y:auto}
 .msj{max-width:100%;overflow-wrap:anywhere}
 .msj.yo{align-self:flex-end;background:var(--burbuja);border-radius:16px 16px 4px 16px;padding:10px 14px;max-width:85%}
 .msj.ia{align-self:stretch}
 .msj.ia p{margin:0 0 10px}.msj.ia ul,.msj.ia ol{margin:0 0 10px 22px}
 .msj.ia h3{font-size:16px;margin:12px 0 6px}
-.marca-cita{font-size:12px;font-weight:800;color:var(--oro);vertical-align:super}
-.alerta{background:rgba(255,122,133,.10);border:1px solid rgba(255,122,133,.35);color:var(--texto);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+.quien{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acento);margin-bottom:6px}
+.marca-cita{font-size:12px;font-weight:700;color:var(--acento);vertical-align:super}
+.alerta{background:rgba(255,138,149,.10);border:1px solid rgba(255,138,149,.35);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px}
 .fuentes{border-top:1px solid var(--linea);margin-top:10px;padding-top:10px}
-.fuentes h4{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--oro);margin-bottom:8px}
-.fuentes ol{margin-left:20px;font-size:14px}
+.fuentes h4{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acento);margin-bottom:8px}
+.fuentes ol,.fuentes ul{margin-left:20px;font-size:14px}
 .fuentes li{margin-bottom:8px}
 .fuentes q{display:block;color:var(--suave);font-size:13px;margin-top:2px}
 .sinfuente{font-size:14px;color:var(--suave)}
 .pensando{color:var(--suave);font-size:15px;display:flex;align-items:center;gap:10px}
-.pensando i{width:14px;height:14px;border-radius:50%;border:2px solid var(--oro);border-top-color:transparent;animation:gira 1s linear infinite}
+.pensando i{width:14px;height:14px;border-radius:50%;border:2px solid var(--acento);border-top-color:transparent;animation:gira 1s linear infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
 form.escribir{display:flex;gap:10px;align-items:flex-end;padding:14px;border-top:1px solid var(--linea)}
-form.escribir textarea{flex:1;resize:none;min-height:48px;max-height:180px;font:inherit;color:var(--texto);background:var(--panel2);border:1px solid var(--linea);border-radius:14px;padding:12px 14px;outline:none}
-form.escribir textarea:focus{border-color:var(--oro)}
-form.escribir button{background:linear-gradient(135deg,var(--oro),var(--oro2));color:#1a1405;border:0;border-radius:14px;padding:12px 18px;font-weight:800;min-height:48px}
+form.escribir textarea{flex:1;resize:none;min-height:50px;max-height:180px;font:inherit;color:var(--texto);background:var(--panel2);border:1px solid var(--linea);border-radius:14px;padding:13px 14px;outline:none;line-height:1.4}
+form.escribir textarea:focus{border-color:var(--acento)}
+form.escribir button{background:var(--acento);color:var(--acento-texto);border:0;border-radius:14px;padding:12px 20px;font-weight:700;min-height:50px}
 form.escribir button:disabled{opacity:.5;cursor:default}
+.accesos{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 12px}
+.accesos button{background:transparent;border:1px solid var(--linea);border-radius:999px;padding:7px 13px;font-size:14px;color:var(--texto)}
+.accesos button:hover:not(:disabled){border-color:var(--acento)}
+.accesos button:disabled{color:var(--suave);cursor:default}
+.accesos em,.funcion em{font-style:normal;font-size:11px;font-weight:700;color:var(--acento);border:1px solid var(--linea);border-radius:999px;padding:1px 7px;margin-left:4px}
 .pie-chat{padding:0 16px 14px;font-size:13px;color:var(--suave)}
+#restantes{font-weight:700;color:var(--texto)}
 .pronto{padding:28px 18px;text-align:center;color:var(--suave)}
 .pronto b{display:block;color:var(--texto);font-size:18px;margin-bottom:6px}
-.funciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:8px 0 36px}
+.mensaje{padding:28px 0 8px;text-align:center}
+.tres{font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.02em}
+.regla{background:var(--panel);border:1px solid var(--linea);border-left:3px solid var(--acento);border-radius:14px;padding:14px 16px;margin:16px auto 0;max-width:760px;text-align:left;font-size:15px}
+.regla strong{color:var(--acento);margin-right:4px}
+h2{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:32px 0 14px}
+.funciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:36px}
 .funcion{background:var(--panel);border:1px solid var(--linea);border-radius:16px;padding:16px}
 .funcion b{display:block;margin-bottom:4px}
 .funcion span{font-size:14px;color:var(--suave)}
-.funcion em{float:right;font-style:normal;font-size:11px;font-weight:800;color:var(--oro);border:1px solid var(--linea);border-radius:999px;padding:2px 8px}
-h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:26px;margin:8px 0 14px}
-footer{border-top:1px solid var(--linea);padding:22px 0 36px;color:var(--suave);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+.funcion em{float:right;margin-left:8px}
+footer{border-top:1px solid var(--linea);padding:22px 0 36px;color:var(--suave);font-size:14px;display:flex;flex-wrap:wrap;gap:12px 18px;justify-content:space-between;align-items:flex-end}
+footer .eslogan{color:var(--texto);font-weight:700;font-size:16px;margin-bottom:2px}
 footer nav{display:flex;gap:16px;flex-wrap:wrap}
-.texto-legal{padding:32px 0 40px;max-width:760px}
-.texto-legal h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:34px;margin-bottom:6px}
+.texto-legal{padding:24px 0 40px;max-width:760px}
+.texto-legal h1{font-size:32px;font-weight:700;letter-spacing:-.02em;margin-bottom:6px}
 .texto-legal h2{font-size:20px;margin:24px 0 8px}
-.texto-legal p,.texto-legal li{color:var(--texto);margin-bottom:10px}
+.texto-legal p,.texto-legal li{margin-bottom:10px}
 .texto-legal ul{margin-left:22px}
 .texto-legal .fecha{color:var(--suave);font-size:14px;margin-bottom:18px}
-#restantes{white-space:nowrap}
-@media (max-width:600px){.portada{padding:32px 0 20px}#mensajes{max-height:58vh}.marca small{display:none}form.escribir button{padding:12px 14px}.chat-cabeza{flex-direction:column;align-items:flex-start;gap:4px}form.escribir textarea{padding:13px 12px;line-height:1.35}}
 .aviso-cookies{position:fixed;left:16px;right:16px;bottom:16px;max-width:640px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--panel2);border:1px solid var(--linea);border-radius:14px;padding:10px 14px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:20}
-.aviso-cookies button{background:var(--oro);color:#1a1405;border:0;border-radius:10px;padding:8px 14px;font-weight:800;white-space:nowrap}
+.aviso-cookies button{background:var(--acento);color:var(--acento-texto);border:0;border-radius:10px;padding:8px 14px;font-weight:700;white-space:nowrap}
+@media (max-width:600px){.inicio{padding:24px 0 8px}#mensajes{max-height:58vh;padding:16px}.marca small{display:none}form.escribir button{padding:12px 14px}footer{flex-direction:column;align-items:flex-start}}

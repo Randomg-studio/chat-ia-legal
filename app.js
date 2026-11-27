@@ -1,4 +1,4 @@
-// CHAT IA LEGAL by FlexGo Group · app beta v1
+// NORMAGO by FlexGo Group · app beta v2 (marca NormaGo; la asistente es Norma)
 (() => {
   const CFG = window.LEGAL_CONFIG || {};
   const $ = (id) => document.getElementById(id);
@@ -17,11 +17,11 @@
   const listo = Boolean(CFG.SUPABASE_URL && CFG.SUPABASE_KEY);
   // Sin servidor configurado: se avisa en la página (el HTML ya trae el estado conectado)
   if (!listo) {
-    $('lema').textContent = 'Un chat de IA para abogados. Buscará en páginas oficiales del Estado peruano y te mostrará de dónde sale cada dato, para que lo revises antes de usarlo.';
+    $('lema').textContent = 'Tu inteligencia artificial especializada en derecho. Muy pronto investigará en fuentes oficiales del Perú y te mostrará de dónde sale cada dato.';
     $('etiqueta-consultas').textContent = 'Muy pronto';
     const p = document.createElement('div');
     p.className = 'pronto';
-    p.innerHTML = '<b>Muy pronto</b>Estamos conectando el chat con las fuentes oficiales. Vuelve en unos días.';
+    p.innerHTML = '<b>Muy pronto</b>Estamos conectando a Norma con las fuentes oficiales. Vuelve en unos días.';
     $('zona-chat').replaceWith(p);
     return;
   }
@@ -55,7 +55,6 @@
   const seguro = (u) => { try { const x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:' ? x.href : '#'; } catch { return '#'; } };
 
   function agregar(clase, html) {
-    $('vacio')?.remove();
     const d = document.createElement('div');
     d.className = `msj ${clase}`;
     d.innerHTML = html;
@@ -77,19 +76,19 @@
       html += `<div class="fuentes"><h4>Fuentes oficiales</h4><ol>` + r.fuentes.map((f) =>
         `<li id="f-${f.n}"><a href="${esc(seguro(f.url))}" target="_blank" rel="noopener noreferrer">${esc(f.titulo)}</a>${f.cita ? `<q>${esc(f.cita)}</q>` : ''}</li>`).join('') + `</ol></div>`;
     } else {
-      html += `<p class="sinfuente">Sin fuentes oficiales citadas en esta respuesta.</p>`;
+      html += `<p class="sinfuente">No he podido verificar fuentes oficiales para esta respuesta.</p>`;
     }
     if (r.consultadas?.length) {
       html += `<div class="fuentes"><h4>Otras páginas oficiales consultadas</h4><p class="sinfuente">La búsqueda las encontró, pero no respaldan una frase concreta de la respuesta.</p><ul>` + r.consultadas.map((f) =>
         `<li><a href="${esc(seguro(f.url))}" target="_blank" rel="noopener noreferrer">${esc(f.titulo)}</a></li>`).join('') + `</ul></div>`;
     }
-    d.innerHTML = html;
+    d.innerHTML = '<span class="quien">Norma</span>' + html;
   }
 
   async function consultar(texto) {
     boton.disabled = true; caja.value = ''; ajustar();
     agregar('yo', esc(texto).replace(/\n/g, '<br>'));
-    const d = agregar('ia', '<div class="pensando"><i></i>Buscando en fuentes oficiales… puede tardar hasta un minuto.</div>');
+    const d = agregar('ia', '<span class="quien">Norma</span><div class="pensando"><i></i>Identificando información jurídica relevante… puede tardar hasta un minuto.</div>');
     try {
       const r = await fetch(`${CFG.SUPABASE_URL}/functions/v1/legal-chat`, {
         method: 'POST',
@@ -97,7 +96,7 @@
         body: JSON.stringify({ pregunta: texto, historial: historial.slice(-6) }),
       });
       const datos = await r.json().catch(() => ({}));
-      if (!r.ok) { d.innerHTML = `<div class="alerta">${esc(datos.mensaje || 'No pude responder esta vez. Inténtalo de nuevo.')}</div>`; return; }
+      if (!r.ok) { d.innerHTML = `<div class="alerta">${esc(datos.mensaje || 'No pude completar tu consulta. Inténtalo nuevamente.')}</div>`; return; }
       pintarRespuesta(d, datos);
       historial.push({ rol: 'user', contenido: texto }, { rol: 'assistant', contenido: datos.texto || '' });
       if (typeof datos.restantes === 'number') $('restantes').textContent = datos.restantes === 1 ? 'Te queda 1 consulta hoy' : `Te quedan ${datos.restantes} consultas hoy`;
@@ -116,5 +115,6 @@
     const t = caja.value.trim();
     if (t.length >= 3 && !boton.disabled) consultar(t);
   });
-  document.querySelectorAll('.ejemplos button').forEach((b) => b.addEventListener('click', () => { caja.value = b.textContent; ajustar(); caja.focus(); }));
+  // Accesos rápidos: escriben el inicio de la consulta para que la persona la complete
+  document.querySelectorAll('.accesos button[data-plantilla]').forEach((b) => b.addEventListener('click', () => { caja.value = b.dataset.plantilla; ajustar(); caja.focus(); caja.setSelectionRange(caja.value.length, caja.value.length); }));
 })();
