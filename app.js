@@ -210,7 +210,7 @@
   caja.addEventListener('input', ajustar);
   caja.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); $('formulario').requestSubmit(); } });
   // Escudo: si la consulta trae datos personales, se tapan y la persona revisa antes de enviar
-  const NOMBRES = { '[DNI]': 'DNI', '[RUC]': 'RUC', '[CELULAR]': 'celular', '[CORREO]': 'correo', '[TARJETA]': 'tarjeta', '[CUENTA]': 'cuenta bancaria', '[PLACA]': 'placa' };
+  const NOMBRES = { '[DNI]': 'DNI', '[RUC]': 'RUC', '[CELULAR]': 'celular', '[CORREO]': 'correo', '[TARJETA]': 'tarjeta', '[CUENTA]': 'cuenta bancaria', '[PLACA]': 'placa', '[DOMICILIO]': 'dirección', '[PERSONA]': 'nombre de una persona' };
   const avisoDatos = $('aviso-datos');
   caja.addEventListener('input', () => { avisoDatos.hidden = true; });
   $('formulario').addEventListener('submit', (e) => {
@@ -220,7 +220,7 @@
     const r = window.NormaGoEscudo ? window.NormaGoEscudo.tapar(t) : { texto: t, tipos: [] };
     if (r.tipos.length) {
       caja.value = r.texto; ajustar();
-      avisoDatos.textContent = `Encontramos datos personales (${r.tipos.map((x) => NOMBRES[x] || x).join(', ')}) y los cambiamos por ${r.tipos.join(', ')} para proteger a tu cliente. Revisa tu consulta y vuelve a enviarla.`;
+      avisoDatos.textContent = `Para proteger la privacidad, cambiamos estos datos por etiquetas: ${r.tipos.map((x) => NOMBRES[x] || x).join(', ')}. Revisa tu consulta y vuelve a enviarla. Puedes usar etiquetas como [CLIENTE_A] o [CONTRAPARTE_A].`;
       avisoDatos.hidden = false; caja.focus();
       return;
     }
