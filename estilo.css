@@ -4,19 +4,19 @@
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--fondo:#f6f4ef;--panel:#ffffff;--panel2:#f1ede4;--linea:rgba(60,50,20,.14);--texto:#1a1f2e;--suave:#5a6275;--oro:#9a7425;--oro2:#7d5c16;--azul:#2f5fd6;--rojo:#c23644;--verde:#1d8a63;--burbuja:#ebe5d6}}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
-body{font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--fondo);color:var(--texto);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--fondo);color:var(--texto);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:var(--oro)}
 button{font:inherit;cursor:pointer;color:inherit}
 .oculto{display:none!important}
 .envoltura{max-width:980px;margin:0 auto;padding:0 16px}
 header.barra{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid var(--linea)}
 .marca{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--texto)}
-.sello{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--oro),var(--oro2));color:#1a1405;font-family:"Newsreader",Georgia,serif;font-weight:700;font-size:22px}
-.marca b{font-family:"Newsreader",Georgia,serif;font-size:22px;font-weight:600;letter-spacing:-.01em}
+.sello{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--oro),var(--oro2));color:#1a1405;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:22px}
+.marca b{font-family:Georgia,"Times New Roman",serif;font-size:22px;font-weight:600;letter-spacing:-.01em}
 .marca small{display:block;color:var(--suave);font-size:12px;line-height:1.2}
 .etiqueta{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--oro);border:1px solid var(--linea);border-radius:999px;padding:4px 10px;white-space:nowrap}
 .portada{padding:48px 0 28px}
-.portada h1{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.02em;max-width:760px}
+.portada h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.02em;max-width:760px}
 .portada h1 em{font-style:italic;color:var(--oro)}
 .portada p{color:var(--suave);font-size:clamp(16px,2vw,19px);max-width:680px;margin-top:16px}
 .regla{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--linea);border-left:3px solid var(--oro);border-radius:14px;padding:14px 16px;margin-top:24px;max-width:760px}
@@ -58,14 +58,16 @@ form.escribir button:disabled{opacity:.5;cursor:default}
 .funcion b{display:block;margin-bottom:4px}
 .funcion span{font-size:14px;color:var(--suave)}
 .funcion em{float:right;font-style:normal;font-size:11px;font-weight:800;color:var(--oro);border:1px solid var(--linea);border-radius:999px;padding:2px 8px}
-h2{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:26px;margin:8px 0 14px}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:26px;margin:8px 0 14px}
 footer{border-top:1px solid var(--linea);padding:22px 0 36px;color:var(--suave);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
 footer nav{display:flex;gap:16px;flex-wrap:wrap}
 .texto-legal{padding:32px 0 40px;max-width:760px}
-.texto-legal h1{font-family:"Newsreader",Georgia,serif;font-weight:600;font-size:34px;margin-bottom:6px}
+.texto-legal h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:34px;margin-bottom:6px}
 .texto-legal h2{font-size:20px;margin:24px 0 8px}
 .texto-legal p,.texto-legal li{color:var(--texto);margin-bottom:10px}
 .texto-legal ul{margin-left:22px}
 .texto-legal .fecha{color:var(--suave);font-size:14px;margin-bottom:18px}
 #restantes{white-space:nowrap}
 @media (max-width:600px){.portada{padding:32px 0 20px}#mensajes{max-height:58vh}.marca small{display:none}form.escribir button{padding:12px 14px}.chat-cabeza{flex-direction:column;align-items:flex-start;gap:4px}form.escribir textarea{padding:13px 12px;line-height:1.35}}
+.aviso-cookies{position:fixed;left:16px;right:16px;bottom:16px;max-width:640px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--panel2);border:1px solid var(--linea);border-radius:14px;padding:10px 14px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:20}
+.aviso-cookies button{background:var(--oro);color:#1a1405;border:0;border-radius:10px;padding:8px 14px;font-weight:800;white-space:nowrap}

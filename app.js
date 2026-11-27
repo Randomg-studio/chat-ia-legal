@@ -2,6 +2,18 @@
 (() => {
   const CFG = window.LEGAL_CONFIG || {};
   const $ = (id) => document.getElementById(id);
+  // Aviso informativo de cookies (una sola vez; solo guarda que se vio)
+  const AVISO = 'flexgo-aviso-cookies';
+  let visto = false;
+  try { visto = localStorage.getItem(AVISO) === 'v1'; } catch { /* navegador sin almacenamiento */ }
+  if (!visto) {
+    $('aviso-cookies').classList.remove('oculto');
+    $('cookies-ok').addEventListener('click', () => {
+      try { localStorage.setItem(AVISO, 'v1'); } catch { /* sin almacenamiento: solo se oculta */ }
+      $('aviso-cookies').classList.add('oculto');
+    });
+  }
+
   const listo = Boolean(CFG.SUPABASE_URL && CFG.SUPABASE_KEY);
   if (!listo) { $('pronto').classList.remove('oculto'); $('zona-chat').classList.add('oculto'); return; }
 
