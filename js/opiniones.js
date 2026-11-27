@@ -16,7 +16,9 @@
       const e = Math.max(1, Math.min(5, Number(x.estrellas) || 0));
       return `<article class="ng-card ng-opinion"><div class="ng-est" aria-label="${e} de 5 estrellas">${'★'.repeat(e)}<span>${'★'.repeat(5 - e)}</span></div><p>«${esc(x.texto)}»</p><footer>${esc(x.nombre)} · ${esc(fecha(x.fecha))}</footer></article>`;
     }).join('');
-    resumen.textContent = `${String(d.promedio).replace('.', ',')} de 5 estrellas en ${d.total} ${Number(d.total) === 1 ? 'reseña real' : 'reseñas reales'} de personas con cuenta, revisadas antes de publicarse.`;
+    // El promedio se muestra solo desde 3 reseñas (regla común de FlexGo para todas las webs)
+    if (Number(d.total) >= 3 && d.promedio != null)
+      resumen.textContent = `${String(d.promedio).replace('.', ',')} de 5 estrellas en ${d.total} reseñas reales de personas con cuenta, revisadas antes de publicarse.`;
     lista.hidden = false; vacio.hidden = true;
   } catch { /* se queda «Sé de los primeros» */ }
 })();
