@@ -82,9 +82,17 @@
     });
   });
 
+  // Estadística anónima: solo el nombre del paso (por ejemplo «registro:abierto»), sin datos de la persona
+  const yaContado = new Set();
+  function evento(nombre) {
+    if (yaContado.has(nombre)) return; yaContado.add(nombre);
+    try { fetch(`${CFG.SUPABASE_URL}/functions/v1/legal-chat`, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: CFG.SUPABASE_KEY }, body: JSON.stringify({ accion: 'evento', nombre }) }).catch(() => {}); } catch { /* sin red */ }
+  }
+
   // ---------- Ventana de cuenta ----------
   const dlg = $('dlg-cuenta');
   function vista(nombre) {
+    if (nombre === 'registro') evento('registro:abierto');
     dlg.querySelectorAll('[data-vista]').forEach((v) => v.classList.toggle('oculto', v.dataset.vista !== nombre));
     dlg.querySelectorAll('.aviso-form').forEach((a) => { a.textContent = ''; a.className = 'aviso-form'; });
     const primero = dlg.querySelector(`[data-vista="${nombre}"] input, [data-vista="${nombre}"] select`);
@@ -120,6 +128,7 @@
     ocupado(f, true);
     try {
       await auth(`signup?redirect_to=${encodeURIComponent(SITIO)}`, { email, password: clave, data: { nombre, perfil: $('reg-perfil').value, acepta_datos: true, acepta_comunicaciones: $('reg-comunica').checked } });
+      evento('registro:enviado');
       f.reset(); f.querySelector('.fuerza small').textContent = ''; f.querySelector('.fuerza i').style.width = '0';
       avisar(f, 'Listo. Te enviamos un correo para confirmar tu cuenta. Ábrelo y vuelve aquí para iniciar sesión.', true);
     } catch (err) { avisar(f, traducir(err)); } finally { ocupado(f, false); }
@@ -201,8 +210,7 @@
     guardar({ access_token: p.get('access_token'), refresh_token: p.get('refresh_token'), expira: Number(p.get('expires_at')) || Math.floor(Date.now() / 1000) + Number(p.get('expires_in') || 3600), id: u.id, email: u.email });
     perfil = await cargarPerfil(); pintar();
     if (p.get('type') === 'recovery') abrir('nueva');
-    else if (quiere()) { quiere(false); abrirResena(); }
-    else { abrir('bienvenida'); }
+    else { evento('registro:confirmado'); if (quiere()) { quiere(false); abrirResena(); } else abrir('bienvenida'); }
   }
 
   // ---------- Reseña pública (una por cuenta; la aprueba el equipo antes de mostrarse) ----------
@@ -210,6 +218,7 @@
   async function abrirResena() {
     if (!sesion) return abrir('entrar');
     const f = $('form-resena');
+    evento('resena:abierta');
     abrir('resena');
     $('res-estado').textContent = ''; $('res-borrar-caja').classList.add('oculto');
     try {
