@@ -1,0 +1,89 @@
+// CHAT IA LEGAL by FlexGo Group · app beta v1
+(() => {
+  const CFG = window.LEGAL_CONFIG || {};
+  const $ = (id) => document.getElementById(id);
+  const listo = Boolean(CFG.SUPABASE_URL && CFG.SUPABASE_KEY);
+  if (!listo) { $('pronto').classList.remove('oculto'); $('zona-chat').classList.add('oculto'); return; }
+
+  const historial = []; // solo en esta pestaña; no se guarda en ningún lado
+  const mensajes = $('mensajes'), caja = $('pregunta'), boton = $('enviar');
+
+  const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // Markdown mínimo y seguro (primero se escapa todo el HTML)
+  function md(t) {
+    const lineas = esc(t).split('\n');
+    let html = '', lista = null;
+    const cerrar = () => { if (lista) { html += `</${lista}>`; lista = null; } };
+    const enLinea = (s) => s
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|[^*])\*(?!\s)(.+?)\*/g, '$1<em>$2</em>')
+      .replace(/ \[(\d+)\]/g, ' <a class="marca-cita" href="#f-$1">[$1]</a>');
+    for (const l of lineas) {
+      const ul = l.match(/^\s*[-•*]\s+(.*)/), ol = l.match(/^\s*\d+[.)]\s+(.*)/), h = l.match(/^#{1,4}\s+(.*)/);
+      if (ul || ol) {
+        const tipo = ul ? 'ul' : 'ol';
+        if (lista !== tipo) { cerrar(); html += `<${tipo}>`; lista = tipo; }
+        html += `<li>${enLinea((ul || ol)[1])}</li>`;
+      } else if (h) { cerrar(); html += `<h3>${enLinea(h[1])}</h3>`; }
+      else if (l.trim()) { cerrar(); html += `<p>${enLinea(l)}</p>`; }
+      else cerrar();
+    }
+    cerrar();
+    return html;
+  }
+  const seguro = (u) => { try { const x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:' ? x.href : '#'; } catch { return '#'; } };
+
+  function agregar(clase, html) {
+    $('vacio')?.remove();
+    const d = document.createElement('div');
+    d.className = `msj ${clase}`;
+    d.innerHTML = html;
+    mensajes.appendChild(d);
+    mensajes.scrollTop = mensajes.scrollHeight;
+    return d;
+  }
+
+  function pintarRespuesta(d, r) {
+    let html = (r.avisos || []).map((a) => `<div class="alerta">⚠️ ${esc(a)}</div>`).join('');
+    html += md(r.texto || '');
+    if (r.fuentes?.length) {
+      html += `<div class="fuentes"><h4>Fuentes oficiales</h4><ol>` + r.fuentes.map((f) =>
+        `<li id="f-${f.n}"><a href="${esc(seguro(f.url))}" target="_blank" rel="noopener noreferrer">${esc(f.titulo)}</a>${f.cita ? `<q>${esc(f.cita)}</q>` : ''}</li>`).join('') + `</ol></div>`;
+    } else {
+      html += `<p class="sinfuente">Sin fuentes oficiales en esta respuesta.</p>`;
+    }
+    d.innerHTML = html;
+  }
+
+  async function consultar(texto) {
+    boton.disabled = true; caja.value = ''; ajustar();
+    agregar('yo', esc(texto).replace(/\n/g, '<br>'));
+    const d = agregar('ia', '<div class="pensando"><i></i>Buscando en fuentes oficiales… puede tardar hasta un minuto.</div>');
+    try {
+      const r = await fetch(`${CFG.SUPABASE_URL}/functions/v1/legal-chat`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: CFG.SUPABASE_KEY },
+        body: JSON.stringify({ pregunta: texto, historial: historial.slice(-6) }),
+      });
+      const datos = await r.json().catch(() => ({}));
+      if (!r.ok) { d.innerHTML = `<div class="alerta">${esc(datos.mensaje || 'No pude responder esta vez. Inténtalo de nuevo.')}</div>`; return; }
+      pintarRespuesta(d, datos);
+      historial.push({ rol: 'user', contenido: texto }, { rol: 'assistant', contenido: datos.texto || '' });
+      if (typeof datos.restantes === 'number') $('restantes').textContent = `Te quedan ${datos.restantes} consultas hoy`;
+    } catch {
+      d.innerHTML = '<div class="alerta">No hay conexión. Revisa tu internet e inténtalo de nuevo.</div>';
+    } finally {
+      boton.disabled = false; mensajes.scrollTop = mensajes.scrollHeight;
+    }
+  }
+
+  function ajustar() { caja.style.height = 'auto'; caja.style.height = Math.min(caja.scrollHeight, 180) + 'px'; }
+  caja.addEventListener('input', ajustar);
+  caja.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('formulario').requestSubmit(); } });
+  $('formulario').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const t = caja.value.trim();
+    if (t.length >= 3 && !boton.disabled) consultar(t);
+  });
+  document.querySelectorAll('.ejemplos button').forEach((b) => b.addEventListener('click', () => { caja.value = b.textContent; ajustar(); caja.focus(); }));
+})();

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat IA Legal · FlexGo Group</title>
+<meta name="description" content="Chat de IA para abogados del Perú que responde solo con fuentes oficiales. Versión beta de FlexGo Group.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css?v=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23d8b56a'/><text x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' text-anchor='middle' fill='%231a1405'>§</text></svg>">
+</head>
+<body>
+<div class="envoltura">
+  <header class="barra">
+    <a class="marca" href="./">
+      <span class="sello">§</span>
+      <span><b>Chat IA Legal</b><small>by FlexGo Group</small></span>
+    </a>
+    <span class="etiqueta">Beta</span>
+  </header>
+
+  <section class="portada">
+    <h1>Consultas legales del Perú, <em>con la fuente oficial</em> a la vista.</h1>
+    <p>Un chat de IA para abogados. Busca en páginas oficiales del Estado peruano y te muestra de dónde sale cada dato, para que lo revises antes de usarlo.</p>
+    <div class="regla">
+      <span aria-hidden="true">⚖️</span>
+      <span><strong>Nuestra regla:</strong> no inventamos normas, artículos ni casaciones. Si no encontramos una fuente oficial, te lo decimos. Lo que mencione una norma sin fuente se marca con ⚠️.</span>
+    </div>
+  </section>
+
+  <section class="chat" aria-label="Chat">
+    <div class="chat-cabeza">
+      <span><b>Consulta</b> · busca en El Peruano, SPIJ, Congreso, TC, Poder Judicial, Indecopi, SUNAT, Tribunal Fiscal y SUNARP</span>
+      <span id="restantes"></span>
+    </div>
+    <div id="pronto" class="pronto oculto">
+      <b>Muy pronto</b>
+      Estamos conectando el chat con las fuentes oficiales. Vuelve en unos días.
+    </div>
+    <div id="zona-chat">
+      <div id="mensajes" aria-live="polite">
+        <div class="vacio" id="vacio">
+          Escribe tu consulta. Por ejemplo:
+          <div class="ejemplos">
+            <button type="button">¿Qué plazo hay para apelar una sentencia en un proceso civil?</button>
+            <button type="button">¿Qué requisitos tiene una carta notarial de resolución de contrato?</button>
+            <button type="button">¿Qué dice el Tribunal Constitucional sobre el despido arbitrario?</button>
+          </div>
+        </div>
+      </div>
+      <form class="escribir" id="formulario">
+        <textarea id="pregunta" rows="1" maxlength="4000" placeholder="Escribe tu consulta legal…" aria-label="Tu consulta"></textarea>
+        <button type="submit" id="enviar">Consultar</button>
+      </form>
+      <p class="pie-chat">Apoya al abogado y no reemplaza su criterio. No escribas nombres, DNI ni datos de tus clientes. En la beta no guardamos tus conversaciones: si recargas la página, se borran.</p>
+    </div>
+  </section>
+
+  <h2>Qué hace y qué viene</h2>
+  <div class="funciones">
+    <div class="funcion"><em>Beta</em><b>Consultas con fuente oficial</b><span>Respuestas con enlaces a la página oficial de donde sale cada dato.</span></div>
+    <div class="funcion"><em>Muy pronto</em><b>Redacción de escritos</b><span>Demandas, contestaciones, recursos, cartas notariales y contratos con modelos revisados.</span></div>
+    <div class="funcion"><em>Muy pronto</em><b>Análisis de expedientes (PDF)</b><span>Sube un expediente y pregunta sobre él, con la página exacta.</span></div>
+    <div class="funcion"><em>Muy pronto</em><b>Plazos y calendario</b><span>Cálculo de plazos en días hábiles con recordatorios.</span></div>
+    <div class="funcion"><em>Muy pronto</em><b>Casos con contraseña</b><span>Cada expediente en su espacio privado, cifrado y borrable.</span></div>
+    <div class="funcion"><em>Muy pronto</em><b>Temas internacionales</b><span>Arbitraje, tratados y sistema interamericano, también con fuente oficial.</span></div>
+  </div>
+
+  <footer>
+    <span>© 2026 FlexGo Group · Tarapoto, Perú</span>
+    <nav><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="https://flexgogroup.com/">flexgogroup.com</a></nav>
+  </footer>
+</div>
+<script src="config.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
