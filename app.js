@@ -15,6 +15,10 @@
   }
 
   const listo = Boolean(CFG.SUPABASE_URL && CFG.SUPABASE_KEY);
+  if (listo) {
+    $('lema').textContent = 'Un chat de IA para abogados. Busca en páginas oficiales del Estado peruano y te muestra de dónde sale cada dato, para que lo revises antes de usarlo.';
+    $('etiqueta-consultas').textContent = 'Beta';
+  }
   if (!listo) { $('pronto').classList.remove('oculto'); $('zona-chat').classList.add('oculto'); return; }
 
   const historial = []; // solo en esta pestaña; no se guarda en ningún lado
