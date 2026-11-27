@@ -113,3 +113,35 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 .aviso-cookies{position:fixed;left:16px;right:16px;bottom:16px;max-width:680px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--borde);border-radius:14px;padding:12px 14px;font-size:14px;box-shadow:var(--sombra);z-index:20}
 .aviso-cookies button{background:var(--accion);color:var(--accion-texto);border:0;border-radius:10px;padding:9px 14px;font-weight:600;white-space:nowrap}
 @media (max-width:600px){.inicio{padding:22px 0 6px}#mensajes{max-height:58vh;padding:16px}.marca img{height:50px}form.escribir button{padding:12px 14px}footer{flex-direction:column;align-items:flex-start}.aviso-cookies{flex-direction:column;align-items:stretch}.msj.ia{grid-template-columns:40px 1fr;gap:10px}}
+
+/* Cuentas (C1) */
+.acciones-barra{display:flex;align-items:center;gap:10px}
+.btn-barra{background:var(--panel);color:var(--texto);border:1px solid var(--borde);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.btn-barra:hover{border-color:var(--foco)}
+dialog#dlg-cuenta{margin:auto;width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;background:var(--panel);color:var(--texto);border:1px solid var(--borde);border-radius:18px;padding:24px 22px;box-shadow:var(--sombra)}
+dialog#dlg-cuenta::backdrop{background:rgba(7,15,30,.55)}
+#dlg-cuenta h2{font-size:22px;margin:0 0 12px}
+#dlg-cuenta label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+#dlg-cuenta input[type=email],#dlg-cuenta input[type=text],#dlg-cuenta input[type=password],#dlg-cuenta select{width:100%;font:inherit;color:var(--texto);background:var(--panel2);border:1px solid var(--borde);border-radius:12px;padding:11px 12px}
+#dlg-cuenta input:focus,#dlg-cuenta select:focus{border-color:var(--foco);outline:none}
+#dlg-cuenta .clave{display:flex;gap:8px}
+#dlg-cuenta .clave input{flex:1}
+#dlg-cuenta .ojo{background:transparent;border:1px solid var(--borde);border-radius:12px;padding:0 12px;font-size:14px;font-weight:600;color:var(--accion)}
+#dlg-cuenta label.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;line-height:1.45}
+#dlg-cuenta label.check input{margin-top:3px;width:18px;height:18px;flex:none}
+#dlg-cuenta .nota{font-weight:400;color:var(--suave);font-size:13px}
+#dlg-cuenta .principal,#dlg-cuenta .peligro{width:100%;margin-top:14px;border:0;border-radius:12px;padding:12px;font-weight:600;color:#fff;background:var(--accion)}
+#dlg-cuenta .peligro{background:#B42335}
+#dlg-cuenta .principal:disabled,#dlg-cuenta .peligro:disabled{opacity:.55}
+#dlg-cuenta .enlaces{margin-top:12px;font-size:14px;color:var(--suave);text-align:center}
+#dlg-cuenta .enlaces button{background:none;border:0;color:var(--accion);font-weight:600;padding:2px}
+#dlg-cuenta .cerrar{position:absolute;top:10px;right:12px;background:none;border:0;font-size:26px;line-height:1;color:var(--suave);padding:4px 8px}
+#dlg-cuenta{position:relative}
+.aviso-form{min-height:0;font-size:14px;margin-top:10px}
+.aviso-form.error{color:#C2334A}.aviso-form.ok{color:#1E8A55}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .aviso-form.error{color:#FF9AA6}:root:not([data-theme="light"]) .aviso-form.ok{color:#5FD49A}:root:not([data-theme="light"]) #dlg-cuenta .ojo,:root:not([data-theme="light"]) #dlg-cuenta .enlaces button{color:#5CC8F5}}
+.fuerza{margin-top:8px}
+.fuerza-barra{height:6px;background:var(--borde);border-radius:6px;overflow:hidden}
+.fuerza-barra i{display:block;height:100%;width:0;transition:width .2s}
+.fuerza small{display:block;font-size:12px;color:var(--suave);margin-top:4px;min-height:16px}
+@media (max-width:600px){.btn-barra{padding:7px 11px;font-size:13px}.acciones-barra .etiqueta{display:none}}

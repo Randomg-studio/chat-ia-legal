@@ -7,7 +7,7 @@
 <meta name="description" content="NormaGo es la inteligencia artificial jurídica de FlexGo Group, diseñada para facilitar la investigación, el aprendizaje, la comprensión y el análisis del derecho.">
 <meta name="theme-color" content="#101318">
 <link rel="preload" href="fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=4">
+<link rel="stylesheet" href="estilo.css?v=5">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
@@ -31,7 +31,11 @@
         <img src="img/normago-horizontal.png" width="191" height="52" alt="NormaGo by FlexGo Group">
       </picture>
     </a>
-    <span class="etiqueta">Beta</span>
+    <div class="acciones-barra">
+      <span class="etiqueta">Beta</span>
+      <button type="button" class="btn-barra" id="btn-entrar">Iniciar sesión</button>
+      <button type="button" class="btn-barra oculto" id="btn-cuenta">Mi cuenta</button>
+    </div>
   </header>
 
   <main>
@@ -108,7 +112,89 @@
   <span>NormaGo ofrece información jurídica con fines informativos y de apoyo; no sustituye a un abogado habilitado. No usamos cookies de publicidad ni de analítica. <a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="legal/cookies.html">Cookies</a></span>
   <button type="button" id="cookies-ok">Entendido</button>
 </div>
+<dialog id="dlg-cuenta" aria-labelledby="dlg-titulo">
+  <button type="button" class="cerrar" aria-label="Cerrar">×</button>
+
+  <form id="form-entrar" data-vista="entrar" novalidate>
+    <h2 id="dlg-titulo">Inicia sesión en NormaGo</h2>
+    <label for="ent-correo">Correo</label>
+    <input id="ent-correo" type="email" autocomplete="email" required>
+    <label for="ent-clave">Contraseña</label>
+    <div class="clave"><input id="ent-clave" type="password" autocomplete="current-password" required><button type="button" class="ojo" aria-label="Mostrar contraseña" aria-pressed="false">Ver</button></div>
+    <p class="aviso-form" role="alert"></p>
+    <button type="submit" class="principal">Entrar</button>
+    <p class="enlaces"><button type="button" data-ir="olvido">Olvidé mi contraseña</button> · <button type="button" data-ir="registro">Crea tu cuenta</button></p>
+  </form>
+
+  <form id="form-registro" data-vista="registro" class="oculto" novalidate>
+    <h2>Crea tu cuenta</h2>
+    <p class="nota">Comienza tu experiencia con NormaGo. La beta es gratis: 5 consultas al día.</p>
+    <label for="reg-nombre">Nombre</label>
+    <input id="reg-nombre" type="text" autocomplete="name" maxlength="80" required>
+    <label for="reg-correo">Correo</label>
+    <input id="reg-correo" type="email" autocomplete="email" required>
+    <label for="reg-clave">Contraseña</label>
+    <div class="clave"><input id="reg-clave" type="password" autocomplete="new-password" minlength="12" required><button type="button" class="ojo" aria-label="Mostrar contraseña" aria-pressed="false">Ver</button></div>
+    <div class="fuerza" data-para="reg-clave" aria-live="polite"><div class="fuerza-barra"><i></i></div><small></small></div>
+    <label for="reg-perfil">¿Cuál es tu perfil? <span class="nota">(Norma ajusta la profundidad de sus respuestas)</span></label>
+    <select id="reg-perfil"></select>
+    <label class="check"><input id="reg-datos" type="checkbox" required> <span>Acepto la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> y el tratamiento de mis datos para usar NormaGo. <span class="nota">(obligatorio)</span></span></label>
+    <label class="check"><input id="reg-comunica" type="checkbox"> <span>Quiero recibir novedades de NormaGo por correo. <span class="nota">(opcional)</span></span></label>
+    <p class="aviso-form" role="alert"></p>
+    <button type="submit" class="principal">Crear cuenta</button>
+    <p class="enlaces"><button type="button" data-ir="entrar">Ya tengo cuenta</button></p>
+  </form>
+
+  <form id="form-olvido" data-vista="olvido" class="oculto" novalidate>
+    <h2>Recupera tu contraseña</h2>
+    <label for="olv-correo">Correo de tu cuenta</label>
+    <input id="olv-correo" type="email" autocomplete="email" required>
+    <p class="aviso-form" role="alert"></p>
+    <button type="submit" class="principal">Enviar enlace</button>
+    <p class="enlaces"><button type="button" data-ir="entrar">Volver</button></p>
+  </form>
+
+  <form id="form-nueva" data-vista="nueva" class="oculto" novalidate>
+    <h2>Crea tu nueva contraseña</h2>
+    <label for="nue-clave">Nueva contraseña</label>
+    <div class="clave"><input id="nue-clave" type="password" autocomplete="new-password" minlength="12" required><button type="button" class="ojo" aria-label="Mostrar contraseña" aria-pressed="false">Ver</button></div>
+    <div class="fuerza" data-para="nue-clave" aria-live="polite"><div class="fuerza-barra"><i></i></div><small></small></div>
+    <p class="aviso-form" role="alert"></p>
+    <button type="submit" class="principal">Guardar contraseña</button>
+  </form>
+
+  <div data-vista="bienvenida" class="oculto">
+    <h2>¡Tu cuenta está lista!</h2>
+    <p>Bienvenida o bienvenido a NormaGo. Norma ajustará sus respuestas a tu perfil.</p>
+    <p><strong>¿Qué investigamos hoy?</strong></p>
+    <button type="button" class="principal" onclick="this.closest('dialog').close()">Comenzar a investigar</button>
+  </div>
+
+  <div data-vista="cuenta" class="oculto">
+    <h2>Mi cuenta</h2>
+    <p class="nota"><span id="cta-correo"></span> · Plan: <span id="cta-plan"></span></p>
+    <form id="form-cuenta" novalidate>
+      <label for="cta-perfil">Perfil</label>
+      <select id="cta-perfil"></select>
+      <label class="check"><input id="cta-comunica" type="checkbox"> <span>Recibir novedades de NormaGo por correo</span></label>
+      <p class="aviso-form" role="alert"></p>
+      <button type="submit" class="principal">Guardar</button>
+    </form>
+    <p class="enlaces"><button type="button" id="btn-salir">Cerrar sesión</button> · <button type="button" data-ir="borrar">Borrar mi cuenta</button></p>
+  </div>
+
+  <form id="form-borrar" data-vista="borrar" class="oculto" novalidate>
+    <h2>Borrar mi cuenta</h2>
+    <p>Se borran tu cuenta y tu perfil de forma definitiva. No guardamos tus conversaciones. Esta acción no se puede deshacer.</p>
+    <label for="bor-confirma">Escribe <strong>BORRAR</strong> para confirmar</label>
+    <input id="bor-confirma" type="text" autocomplete="off">
+    <p class="aviso-form" role="alert"></p>
+    <button type="submit" class="peligro">Borrar mi cuenta</button>
+    <p class="enlaces"><button type="button" data-ir="cuenta">Cancelar</button></p>
+  </form>
+</dialog>
 <script src="config.js?v=2"></script>
-<script src="app.js?v=10"></script>
+<script src="cuenta.js?v=1"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

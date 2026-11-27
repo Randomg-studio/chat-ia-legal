@@ -1,4 +1,4 @@
-// NORMAGO by FlexGo Group · app beta v3 (manual maestro v1.0; la asistente es Norma)
+// NORMAGO by FlexGo Group · app beta v4 (cuentas C1) (manual maestro v1.0; la asistente es Norma)
 (() => {
   const CFG = window.LEGAL_CONFIG || {};
   const $ = (id) => document.getElementById(id);
@@ -101,9 +101,10 @@
     agregar('yo', esc(texto).replace(/\n/g, '<br>'));
     const d = agregar('ia', conNorma('<div class="pensando" role="status"><i></i>Identificando información jurídica relevante… puede tardar hasta un minuto.</div>'));
     try {
+      const tk = window.NormaGoCuenta ? await window.NormaGoCuenta.token() : null; // con cuenta: cupo y perfil propios
       const r = await fetch(`${CFG.SUPABASE_URL}/functions/v1/legal-chat`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', apikey: CFG.SUPABASE_KEY },
+        headers: { 'Content-Type': 'application/json', apikey: CFG.SUPABASE_KEY, ...(tk ? { Authorization: `Bearer ${tk}` } : {}) },
         body: JSON.stringify({ pregunta: texto, historial: historial.slice(-6) }),
       });
       const datos = await r.json().catch(() => ({}));
