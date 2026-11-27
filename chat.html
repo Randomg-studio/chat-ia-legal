@@ -12,7 +12,7 @@
   try { const t = localStorage.getItem('normago-tema'); if (t === 'claro' || t === 'oscuro') document.documentElement.dataset.theme = t === 'claro' ? 'light' : 'dark'; } catch { /* sin almacenamiento */ }
 </script>
 <link rel="preload" href="fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/chat.css?v=6">
+<link rel="stylesheet" href="css/chat.css?v=7">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
@@ -206,8 +206,28 @@
       <p class="aviso-form" role="alert"></p>
       <button type="submit" class="principal">Guardar</button>
     </form>
-    <p class="enlaces"><button type="button" id="btn-salir">Cerrar sesión</button> · <button type="button" data-ir="borrar">Borrar mi cuenta</button></p>
+    <p class="enlaces"><button type="button" id="btn-resena">Dejar una reseña</button> · <button type="button" id="btn-salir">Cerrar sesión</button> · <button type="button" data-ir="borrar">Borrar mi cuenta</button></p>
   </div>
+
+  <form id="form-resena" data-vista="resena" class="oculto" novalidate>
+    <h2>Tu reseña de NormaGo</h2>
+    <p class="estado-resena" id="res-estado"></p>
+    <fieldset class="estrellas" aria-label="Calificación">
+      <input type="radio" name="res-e" id="res-e5" value="5"><label for="res-e5" title="5 estrellas">★</label>
+      <input type="radio" name="res-e" id="res-e4" value="4"><label for="res-e4" title="4 estrellas">★</label>
+      <input type="radio" name="res-e" id="res-e3" value="3"><label for="res-e3" title="3 estrellas">★</label>
+      <input type="radio" name="res-e" id="res-e2" value="2"><label for="res-e2" title="2 estrellas">★</label>
+      <input type="radio" name="res-e" id="res-e1" value="1"><label for="res-e1" title="1 estrella">★</label>
+    </fieldset>
+    <label for="res-texto">¿Qué te pareció? <small id="res-cuenta">0/400</small></label>
+    <textarea id="res-texto" rows="4" maxlength="400" placeholder="Cuéntanos cómo te ayudó NormaGo. No escribas datos de clientes ni de otras personas."></textarea>
+    <label for="res-nombre">¿Cómo quieres aparecer?</label>
+    <select id="res-nombre"><option value="corto">Mi nombre corto (por ejemplo «Ana T.»)</option><option value="anonimo">Usuario de NormaGo</option></select>
+    <label class="check"><input id="res-permiso" type="checkbox"> <span>Permito que NormaGo publique mi reseña en sus páginas. La revisamos antes de publicarla y la puedo borrar cuando quiera.</span></label>
+    <p class="aviso-form" role="alert"></p>
+    <button type="submit" class="principal">Enviar reseña</button>
+    <p class="enlaces"><button type="button" data-ir="cuenta">Volver</button><span id="res-borrar-caja" class="oculto"> · <button type="button" id="res-borrar">Borrar mi reseña</button></span></p>
+  </form>
 
   <form id="form-borrar" data-vista="borrar" class="oculto" novalidate>
     <h2>Borrar mi cuenta</h2>
@@ -220,8 +240,8 @@
   </form>
 </dialog>
 <script src="config.js?v=4"></script>
-<script src="cuenta.js?v=5"></script>
+<script src="cuenta.js?v=6"></script>
 <script src="js/escudo.js?v=2"></script>
-<script src="app.js?v=18"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>

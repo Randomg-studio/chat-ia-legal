@@ -150,6 +150,15 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .motivos{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%}
 .motivos[hidden]{display:none}
 .voto-enviar{border-style:dashed}
+.pedir-resena{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;padding:8px 12px;border-radius:12px;background:var(--panel2);font-size:13px;color:var(--suave)}
+#dlg-cuenta .estrellas{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:2px;border:0;padding:0;margin:4px 0 8px}
+#dlg-cuenta .estrellas input{position:absolute;opacity:0;width:1px;height:1px}
+#dlg-cuenta .estrellas label{font-size:30px;line-height:1;color:var(--borde);cursor:pointer;margin:0}
+#dlg-cuenta .estrellas input:checked ~ label,#dlg-cuenta .estrellas label:hover,#dlg-cuenta .estrellas label:hover ~ label{color:#E0A526}
+#dlg-cuenta .estrellas input:focus-visible + label{outline:2px solid currentColor;outline-offset:2px}
+#dlg-cuenta textarea{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--borde);background:var(--panel);color:var(--texto);resize:vertical}
+.estado-resena:empty{display:none}
+.estado-resena{font-size:13.5px;color:var(--suave)}
 .pensando{display:flex;align-items:center;gap:10px;color:var(--suave);font-size:15px}
 .puntos{display:inline-flex;gap:4px}
 .puntos i{width:7px;height:7px;border-radius:50%;background:var(--acento);animation:punto 1.2s infinite ease-in-out}

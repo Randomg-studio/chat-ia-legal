@@ -203,6 +203,62 @@
     else { abrir('bienvenida'); }
   }
 
+  // ---------- Reseña pública (una por cuenta; la aprueba el equipo antes de mostrarse) ----------
+  const ESTADOS = { pendiente: 'Tu reseña está en revisión. La publicaremos cuando la aprobemos.', aprobada: 'Tu reseña está publicada. ¡Gracias!', rechazada: 'Tu reseña no se publicó porque tenía insultos o datos personales. Puedes corregirla y enviarla de nuevo.' };
+  async function abrirResena() {
+    if (!sesion) return abrir('entrar');
+    const f = $('form-resena');
+    abrir('resena');
+    $('res-estado').textContent = ''; $('res-borrar-caja').classList.add('oculto');
+    try {
+      const t = await token();
+      const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/normago_resenas?select=estrellas,texto,nombre_publico,estado&usuario=eq.${encodeURIComponent(sesion.id)}`, { headers: { apikey: CFG.SUPABASE_KEY, Authorization: `Bearer ${t}` } });
+      const [mia] = r.ok ? await r.json() : [];
+      if (mia) {
+        f.querySelector(`input[name="res-e"][value="${mia.estrellas}"]`).checked = true;
+        $('res-texto').value = mia.texto; $('res-cuenta').textContent = `${mia.texto.length}/400`;
+        $('res-nombre').value = mia.nombre_publico === 'Usuario de NormaGo' ? 'anonimo' : 'corto';
+        $('res-estado').textContent = ESTADOS[mia.estado] || '';
+        $('res-borrar-caja').classList.remove('oculto');
+      }
+    } catch { /* sin reseña previa */ }
+  }
+  $('btn-resena').addEventListener('click', abrirResena);
+  $('res-texto').addEventListener('input', (e) => { $('res-cuenta').textContent = `${e.target.value.length}/400`; });
+  $('form-resena').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.currentTarget;
+    const estrellas = Number(f.querySelector('input[name="res-e"]:checked')?.value || 0);
+    let texto = $('res-texto').value.trim();
+    if (!estrellas) return avisar(f, 'Elige de 1 a 5 estrellas.');
+    if (texto.length < 10) return avisar(f, 'Escribe al menos 10 caracteres.');
+    if (!$('res-permiso').checked) return avisar(f, 'Marca la casilla para permitir que publiquemos tu reseña.');
+    const r0 = window.NormaGoEscudo ? window.NormaGoEscudo.tapar(texto) : { texto, tipos: [] };
+    if (r0.tipos.length) { $('res-texto').value = r0.texto; return avisar(f, 'Cambiamos datos personales por etiquetas. Revisa el texto y vuelve a enviarlo.'); }
+    ocupado(f, true);
+    try {
+      const t = await token(); if (!t) throw new Error('sesion');
+      const r = await fetch(`${CFG.SUPABASE_URL}/functions/v1/legal-chat`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CFG.SUPABASE_KEY, Authorization: `Bearer ${t}` }, body: JSON.stringify({ accion: 'resena', estrellas, texto, nombre: $('res-nombre').value, permiso: true }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) return avisar(f, d.mensaje || 'No pude guardar tu reseña. Inténtalo nuevamente.');
+      try { localStorage.setItem('normago-resena-hecha', '1'); } catch { /* sin almacenamiento */ }
+      $('res-estado').textContent = ESTADOS.pendiente; $('res-borrar-caja').classList.remove('oculto');
+      avisar(f, '¡Gracias! Recibimos tu reseña. La publicaremos después de revisarla.', true);
+    } catch { avisar(f, 'No pude guardar tu reseña. Inténtalo nuevamente.'); } finally { ocupado(f, false); }
+  });
+  $('res-borrar').addEventListener('click', async () => {
+    const f = $('form-resena');
+    try {
+      const t = await token(); if (!t) throw new Error('sesion');
+      const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/normago_borrar_resena`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CFG.SUPABASE_KEY, Authorization: `Bearer ${t}` }, body: '{}' });
+      if (!r.ok) throw new Error('borrar');
+      f.reset(); $('res-cuenta').textContent = '0/400'; $('res-estado').textContent = ''; $('res-borrar-caja').classList.add('oculto');
+      try { localStorage.removeItem('normago-resena-hecha'); } catch { /* sin almacenamiento */ }
+      avisar(f, 'Tu reseña fue borrada.', true);
+    } catch { avisar(f, 'No pude borrar tu reseña. Inténtalo nuevamente.'); }
+  });
+  window.NormaGoCuenta.resena = abrirResena;
+  window.NormaGoCuenta.dentro = () => Boolean(sesion);
+
   (async () => { if (sesion) perfil = await cargarPerfil(); pintar(); await revisarEnlace(); })();
   // Exponer el texto de perfiles para el formulario (una sola fuente)
   ['reg-perfil', 'cta-perfil'].forEach((id) => { $(id).innerHTML = Object.entries(PERFILES).map(([v, t]) => `<option value="${v}">${t}</option>`).join(''); });

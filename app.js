@@ -187,15 +187,35 @@
       caja.innerHTML = `<span class="valorar-p">${r.ok || r.status === 409 ? 'Gracias por tu calificación.' : 'No pude guardar tu calificación.'}</span>`;
     } catch { caja.innerHTML = '<span class="valorar-p">No pude guardar tu calificación.</span>'; }
   }
+  // Tras 3 respuestas marcadas «Buena» (contadas solo en este navegador), invitación discreta a dejar una reseña.
+  // Solo con cuenta, nunca si ya la dejó, y a lo sumo una vez por semana.
+  function quizaPedirResena(caja) {
+    try {
+      const n = Number(localStorage.getItem('normago-buenas') || 0) + 1;
+      localStorage.setItem('normago-buenas', String(n));
+      const ultima = Number(localStorage.getItem('normago-resena-pedida') || 0);
+      if (n < 3 || localStorage.getItem('normago-resena-hecha') || Date.now() - ultima < 7 * 864e5) return;
+      if (!window.NormaGoCuenta?.dentro?.()) return;
+      localStorage.setItem('normago-resena-pedida', String(Date.now()));
+    } catch { return; }
+    const p = document.createElement('div');
+    p.className = 'pedir-resena';
+    p.innerHTML = '<span>¿Nos dejas una reseña? Ayuda a otras personas a conocer NormaGo.</span> <button type="button" class="voto" data-resena="si">Dejar una reseña</button> <button type="button" class="voto" data-resena="no">Ahora no</button>';
+    caja.after(p);
+  }
+  mensajes.addEventListener('click', (e) => {
+    const pr = e.target.closest('[data-resena]');
+    if (pr) { if (pr.dataset.resena === 'si') window.NormaGoCuenta?.resena?.(); pr.closest('.pedir-resena').remove(); }
+  });
   mensajes.addEventListener('click', (e) => {
     const v = e.target.closest('.voto');
-    if (!v) return;
+    if (!v || v.dataset.resena) return;
     const caja = v.closest('.valorar');
     if (v.dataset.nota) {
       const nota = Number(v.dataset.nota);
       caja.dataset.nota = nota;
       caja.querySelectorAll('[data-nota]').forEach((x) => x.classList.toggle('elegido', x === v));
-      if (nota === 3) enviarVoto(caja, 3, null);
+      if (nota === 3) { enviarVoto(caja, 3, null); quizaPedirResena(caja); }
       else caja.querySelector('.motivos').hidden = false;
     } else if (caja.dataset.nota) enviarVoto(caja, Number(caja.dataset.nota), v.dataset.motivo || null);
   });
