@@ -117,7 +117,7 @@
       </form>
       <details class="aviso-corto">
         <summary>NormaGo puede cometer errores. Verifica las fuentes jurídicas. No compartas datos personales ni información confidencial. <span>Ver aviso legal</span></summary>
-        <p>NormaGo está hecho para aprender, investigar y ejercer el derecho de forma ética; no responde pedidos para cometer u ocultar delitos. Usa etiquetas como [CLIENTE_A] o [CONTRAPARTE_A] en lugar de nombres. Si escribes por error un DNI, celular, dirección u otro dato personal, te pedimos cambiarlo por una etiqueta antes de enviarlo. Si crees que un bloqueo fue un error, escríbenos a contacto@flexgogroup.com. NormaGo es una plataforma de inteligencia artificial especializada en información jurídica. Sus respuestas tienen carácter informativo, académico y de apoyo profesional. No constituyen asesoramiento legal personalizado ni sustituyen el criterio de un abogado habilitado. Verifica la exactitud, vigencia y aplicabilidad de las fuentes antes de tomar decisiones jurídicas. Beta gratis: 5 consultas al día por persona. No guardamos tus conversaciones: si recargas la página, se borran. <a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="legal/cookies.html">Cookies</a></p>
+        <p>NormaGo está hecho para aprender, investigar y ejercer el derecho de forma ética; no responde pedidos para cometer u ocultar delitos. Usa etiquetas como [CLIENTE_A] o [CONTRAPARTE_A] en lugar de nombres. Si escribes por error un DNI, celular, dirección u otro dato personal, te pedimos cambiarlo por una etiqueta antes de enviarlo. Si crees que un bloqueo fue un error, escríbenos a contacto@flexgogroup.com. NormaGo es una plataforma de inteligencia artificial especializada en información jurídica. Sus respuestas tienen carácter informativo, académico y de apoyo profesional. No constituyen asesoramiento legal personalizado ni sustituyen el criterio de un abogado habilitado. Verifica la exactitud, vigencia y aplicabilidad de las fuentes antes de tomar decisiones jurídicas. Beta gratis: 5 consultas al día por persona. Sin cuenta, no guardamos tus consultas. Con cuenta gratis, las guardamos sin datos personales para mejorar NormaGo (ver Privacidad). La conversación en pantalla se borra al recargar. <a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="legal/cookies.html">Cookies</a></p>
       </details>
     </div>
   </main>
@@ -167,6 +167,7 @@
     <label for="reg-perfil">¿Cuál es tu perfil? <span class="nota">(Norma ajusta la profundidad de sus respuestas)</span></label>
     <select id="reg-perfil"></select>
     <label class="check"><input id="reg-datos" type="checkbox" required> <span>Acepto la <a href="privacidad.html" target="_blank" rel="noopener">Política de privacidad</a> y el tratamiento de mis datos para usar NormaGo. <span class="nota">(obligatorio)</span></span></label>
+    <label class="check"><input id="reg-mejora" type="checkbox" required> <span>En la versión gratuita guardamos tus consultas, sin datos personales, para mejorar NormaGo. Pueden ser revisadas por nuestro equipo. Se borran a los 18 meses o cuando borres tu cuenta, y nunca se venden. <a href="privacidad.html#consultas" target="_blank" rel="noopener">Más detalles</a> <span class="nota">(obligatorio para la cuenta gratis)</span></span></label>
     <label class="check"><input id="reg-comunica" type="checkbox"> <span>Quiero recibir novedades de NormaGo por correo. <span class="nota">(opcional)</span></span></label>
     <p class="aviso-form" role="alert"></p>
     <button type="submit" class="principal">Crear cuenta</button>
@@ -198,6 +199,16 @@
     <button type="button" class="principal" onclick="this.closest('dialog').close()">Comenzar a investigar</button>
   </div>
 
+  <div data-vista="condiciones" class="oculto">
+    <h2>Actualizamos las condiciones de la cuenta gratis</h2>
+    <p>En la versión gratuita guardamos tus consultas, sin datos personales, para mejorar NormaGo. Pueden ser revisadas por nuestro equipo. Se borran a los 18 meses o cuando borres tu cuenta, y nunca se venden.</p>
+    <p class="nota">Solo se guarda lo que consultas con tu cuenta, después de quitar DNI, celulares, correos, direcciones y nombres de clientes. Igual, no escribas datos de tus clientes. Puedes borrar tus consultas guardadas cuando quieras en «Mi cuenta». <a href="privacidad.html#consultas" target="_blank" rel="noopener">Más detalles</a></p>
+    <p class="aviso-form" role="alert"></p>
+    <button type="button" class="principal" id="btn-acepto-mejora">Acepto y sigo con mi cuenta</button>
+    <p class="enlaces"><button type="button" id="btn-no-acepto">No acepto: cerrar sesión</button> · <button type="button" data-ir="borrar">Borrar mi cuenta</button></p>
+    <p class="nota">Sin cuenta puedes seguir usando NormaGo con el límite diario, y en ese caso no guardamos tus consultas.</p>
+  </div>
+
   <div data-vista="cuenta" class="oculto">
     <h2>Mi cuenta</h2>
     <p class="nota"><span id="cta-correo"></span> · Plan: <span id="cta-plan"></span></p>
@@ -208,6 +219,7 @@
       <p class="aviso-form" role="alert"></p>
       <button type="submit" class="principal">Guardar</button>
     </form>
+    <p class="nota" id="cta-consultas-caja">Consultas guardadas para mejorar NormaGo: <strong id="cta-consultas">…</strong> · <button type="button" id="btn-borrar-consultas">Borrar mis consultas guardadas</button></p>
     <p class="enlaces"><button type="button" id="btn-resena">Dejar una reseña</button> · <button type="button" id="btn-salir">Cerrar sesión</button> · <button type="button" data-ir="borrar">Borrar mi cuenta</button></p>
   </div>
 
@@ -234,7 +246,7 @@
 
   <form id="form-borrar" data-vista="borrar" class="oculto" novalidate>
     <h2>Borrar mi cuenta</h2>
-    <p>Se borran tu cuenta y tu perfil de forma definitiva. No guardamos tus conversaciones. Esta acción no se puede deshacer.</p>
+    <p>Se borran de forma definitiva tu cuenta, tu perfil, tus consultas guardadas y tu reseña. Esta acción no se puede deshacer.</p>
     <label for="bor-confirma">Escribe <strong>BORRAR</strong> para confirmar</label>
     <input id="bor-confirma" type="text" autocomplete="off">
     <p class="aviso-form" role="alert"></p>
@@ -243,7 +255,7 @@
   </form>
 </dialog>
 <script src="config.js?v=4"></script>
-<script src="cuenta.js?v=7"></script>
+<script src="cuenta.js?v=8"></script>
 <script src="js/escudo.js?v=2"></script>
 <script src="app.js?v=19"></script>
 </body>
