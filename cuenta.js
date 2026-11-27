@@ -3,7 +3,7 @@
 // Nunca se guarda ni se muestra la contraseña; solo viaja a Supabase por HTTPS.
 (() => {
   const CFG = window.LEGAL_CONFIG || {};
-  if (!CFG.SUPABASE_URL || !CFG.SUPABASE_KEY) return;
+  if (!CFG.SUPABASE_URL || !CFG.SUPABASE_KEY || !CFG.CUENTAS) return; // apagadas: el botón «Iniciar sesión» sigue oculto
   const $ = (id) => document.getElementById(id);
   const CLAVE = 'normago-sesion';
   const SITIO = location.origin + location.pathname.replace(/[^/]*$/, '');
