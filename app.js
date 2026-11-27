@@ -1,5 +1,5 @@
 // NORMAGO by FlexGo Group · espacio de trabajo del chat · app v5 (27-nov-2026)
-// Conversación + panel de fuentes. En pantalla, la conversación vive solo en esta pestaña (con cuenta, el servidor guarda las consultas; ver privacidad).
+// Conversación + panel de fuentes. No guarda conversaciones: viven solo en esta pestaña.
 (() => {
   const CFG = window.LEGAL_CONFIG || {};
   const $ = (id) => document.getElementById(id);

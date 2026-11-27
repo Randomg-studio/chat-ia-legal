@@ -37,10 +37,7 @@
 
   async function cargarPerfil() {
     const t = await token(); if (!t) return null;
-    const h = { apikey: CFG.SUPABASE_KEY, Authorization: `Bearer ${t}` };
-    const base = `${CFG.SUPABASE_URL}/rest/v1/perfiles?id=eq.${encodeURIComponent(sesion.id)}&select=nombre,perfil,plan,acepta_comunicaciones`;
-    let r = await fetch(`${base},acepta_mejora`, { headers: h });
-    if (!r.ok) r = await fetch(base, { headers: h });   // antes de 8-consultas-guardadas.sql la columna no existe
+    const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/perfiles?select=nombre,perfil,plan,acepta_comunicaciones&id=eq.${encodeURIComponent(sesion.id)}`, { headers: { apikey: CFG.SUPABASE_KEY, Authorization: `Bearer ${t}` } });
     const filas = await r.json().catch(() => []);
     return Array.isArray(filas) ? filas[0] || null : null;
   }
@@ -109,8 +106,7 @@
   $('btn-entrar').addEventListener('click', () => abrir('entrar'));
   $('btn-cuenta').addEventListener('click', () => {
     if (perfil) { $('cta-perfil').value = perfil.perfil; $('cta-comunica').checked = !!perfil.acepta_comunicaciones; $('cta-correo').textContent = sesion.email || ''; $('cta-plan').textContent = perfil.plan === 'free' ? 'Free (beta: 5 consultas al día)' : perfil.plan; }
-    if (perfil?.acepta_mejora === false) { abrir('condiciones'); return; }
-    abrir('cuenta'); contarConsultas();
+    abrir('cuenta');
   });
 
   const ocupado = (form, si) => form.querySelectorAll('button, input, select').forEach((e) => { e.disabled = si; });
@@ -120,11 +116,10 @@
     e.preventDefault(); const f = e.currentTarget;
     const nombre = $('reg-nombre').value.trim(), email = $('reg-correo').value.trim(), clave = $('reg-clave').value;
     if (!$('reg-datos').checked) return avisar(f, 'Para crear tu cuenta debes aceptar la Política de privacidad.');
-    if (!$('reg-mejora').checked) return avisar(f, 'Para crear tu cuenta gratis debes aceptar que guardemos tus consultas, sin datos personales, para mejorar NormaGo.');
     if (fuerzaClave(clave) < 3) return avisar(f, 'Usa una contraseña más segura: 12+ caracteres, con mayúsculas, números y símbolos.');
     ocupado(f, true);
     try {
-      await auth(`signup?redirect_to=${encodeURIComponent(SITIO)}`, { email, password: clave, data: { nombre, perfil: $('reg-perfil').value, acepta_datos: true, acepta_mejora: true, acepta_comunicaciones: $('reg-comunica').checked } });
+      await auth(`signup?redirect_to=${encodeURIComponent(SITIO)}`, { email, password: clave, data: { nombre, perfil: $('reg-perfil').value, acepta_datos: true, acepta_comunicaciones: $('reg-comunica').checked } });
       f.reset(); f.querySelector('.fuerza small').textContent = ''; f.querySelector('.fuerza i').style.width = '0';
       avisar(f, 'Listo. Te enviamos un correo para confirmar tu cuenta. Ábrelo y vuelve aquí para iniciar sesión.', true);
     } catch (err) { avisar(f, traducir(err)); } finally { ocupado(f, false); }
@@ -137,8 +132,7 @@
     try {
       guardar(deRespuesta(await auth('token?grant_type=password', { email: $('ent-correo').value.trim(), password: $('ent-clave').value })));
       perfil = await cargarPerfil(); f.reset(); pintar();
-      if (perfil?.acepta_mejora === false) abrir('condiciones');
-      else if (quiere()) { quiere(false); abrirResena(); } else dlg.close();
+      if (quiere()) { quiere(false); abrirResena(); } else dlg.close();
     } catch (err) { avisar(f, traducir(err)); } finally { ocupado(f, false); }
   });
 
@@ -274,39 +268,11 @@
     } catch { avisar(f, 'No pude borrar tu reseña. Inténtalo nuevamente.'); }
   });
   window.NormaGoCuenta.resena = abrirResena;
-
-  // ---------- Consultas guardadas (cuenta gratis) ----------
-  async function rpc(nombre) {
-    const t = await token(); if (!t) throw new Error('sesion');
-    const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/${nombre}`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CFG.SUPABASE_KEY, Authorization: `Bearer ${t}` }, body: '{}' });
-    if (!r.ok) throw new Error(nombre);
-    return r.json();
-  }
-  async function contarConsultas() {
-    try { $('cta-consultas').textContent = String(await rpc('normago_mis_consultas_total')); $('cta-consultas-caja').classList.remove('oculto'); }
-    catch { $('cta-consultas-caja').classList.add('oculto'); }
-  }
-  $('btn-borrar-consultas').addEventListener('click', async () => {
-    if (!confirm('¿Borrar todas tus consultas guardadas? No se puede deshacer.')) return;
-    try { await rpc('normago_borrar_mis_consultas'); $('cta-consultas').textContent = '0'; } catch { alert('No pude borrarlas. Inténtalo nuevamente o escríbenos a contacto@flexgogroup.com.'); }
-  });
-  // Cuentas creadas antes del cambio: aceptan las condiciones nuevas una vez
-  $('btn-acepto-mejora').addEventListener('click', async (e) => {
-    const vistaC = e.currentTarget.closest('[data-vista]');
-    try {
-      const t = await token(); if (!t) throw new Error('sesion');
-      const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/perfiles?id=eq.${encodeURIComponent(sesion.id)}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', apikey: CFG.SUPABASE_KEY, Authorization: `Bearer ${t}`, Prefer: 'return=minimal' }, body: JSON.stringify({ acepta_mejora: true }) });
-      if (!r.ok) throw new Error('mejora');
-      perfil.acepta_mejora = true; dlg.close();
-    } catch { const a = vistaC.querySelector('.aviso-form'); a.textContent = 'No pude guardar tu respuesta. Inténtalo nuevamente.'; a.className = 'aviso-form error'; }
-  });
-  $('btn-no-acepto').addEventListener('click', () => $('btn-salir').click());
   window.NormaGoCuenta.dentro = () => Boolean(sesion);
 
   dlg.addEventListener('close', () => $('nota-resena').classList.add('oculto'));
   (async () => {
     if (sesion) perfil = await cargarPerfil(); pintar(); await revisarEnlace();
-    if (sesion && perfil?.acepta_mejora === false && !dlg.open) abrir('condiciones');
     // Enlace directo «chat.html?resena=1» (botón de la portada)
     const q = new URLSearchParams(location.search);
     if (q.get('resena') === '1') { history.replaceState(null, '', location.pathname); quiereResena(); }
