@@ -15,11 +15,16 @@
   }
 
   const listo = Boolean(CFG.SUPABASE_URL && CFG.SUPABASE_KEY);
-  if (listo) {
-    $('lema').textContent = 'Un chat de IA para abogados. Busca en páginas oficiales del Estado peruano y te muestra de dónde sale cada dato, para que lo revises antes de usarlo.';
-    $('etiqueta-consultas').textContent = 'Beta';
+  // Sin servidor configurado: se avisa en la página (el HTML ya trae el estado conectado)
+  if (!listo) {
+    $('lema').textContent = 'Un chat de IA para abogados. Buscará en páginas oficiales del Estado peruano y te mostrará de dónde sale cada dato, para que lo revises antes de usarlo.';
+    $('etiqueta-consultas').textContent = 'Muy pronto';
+    const p = document.createElement('div');
+    p.className = 'pronto';
+    p.innerHTML = '<b>Muy pronto</b>Estamos conectando el chat con las fuentes oficiales. Vuelve en unos días.';
+    $('zona-chat').replaceWith(p);
+    return;
   }
-  if (!listo) { $('pronto').classList.remove('oculto'); $('zona-chat').classList.add('oculto'); return; }
 
   const historial = []; // solo en esta pestaña; no se guarda en ningún lado
   const mensajes = $('mensajes'), caja = $('pregunta'), boton = $('enviar');
