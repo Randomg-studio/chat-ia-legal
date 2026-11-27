@@ -75,7 +75,10 @@
   function pintarRespuesta(d, r) {
     let html = (r.avisos || []).map((a) => `<div class="alerta">⚠️ ${esc(a)}</div>`).join('');
     // El aviso ⚠️ va al final de la oración (el texto llega cortado donde empieza o termina una cita)
-    const mover = (t) => t.replace(/(\s?)⚠️([^.!?\n]*[.!?]?)/g, (m, sp, resto) => resto.trim() ? `${sp}${resto.replace(/^\s+/, sp ? '' : '')} ⚠️` : ' ⚠️');
+    // Si el ⚠️ llega justo después de un punto, pertenece a la oración anterior: se queda ahí (marcador temporal).
+    const mover = (t) => t.replace(/([.!?:)])\s*⚠️\s*/g, '$1 \u2063 ')
+      .replace(/(\s?)⚠️([^.!?\n]*[.!?]?)/g, (m, sp, resto) => resto.trim() ? `${sp}${resto.replace(/^\s+/, sp ? '' : '')} ⚠️` : ' ⚠️')
+      .replace(/ \u2063 /g, ' ⚠️ ').replace(/ ⚠️ $/gm, ' ⚠️');
     // Si justo después viene una cita [n], esa oración sí tiene fuente: se quita el ⚠️
     const texto = mover(r.texto || '').replace(/\s*⚠️(\s*\[\d+\])/g, '$1')
       // La línea fija de cierre («no sustituye el asesoramiento profesional») no cita normas: sin ⚠️
