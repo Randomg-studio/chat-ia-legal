@@ -1,23 +1,29 @@
-// NORMAGO by FlexGo Group · app beta v2 (marca NormaGo; la asistente es Norma)
+// NORMAGO by FlexGo Group · app beta v3 (manual maestro v1.0; la asistente es Norma)
 (() => {
   const CFG = window.LEGAL_CONFIG || {};
   const $ = (id) => document.getElementById(id);
   // Aviso informativo de cookies (una sola vez; solo guarda que se vio)
   const AVISO = 'flexgo-aviso-cookies';
   let visto = false;
-  try { visto = localStorage.getItem(AVISO) === 'v1'; } catch { /* navegador sin almacenamiento */ }
+  try { visto = localStorage.getItem(AVISO) === 'v2'; } catch { /* navegador sin almacenamiento */ }
   if (!visto) {
     $('aviso-cookies').classList.remove('oculto');
     $('cookies-ok').addEventListener('click', () => {
-      try { localStorage.setItem(AVISO, 'v1'); } catch { /* sin almacenamiento: solo se oculta */ }
+      try { localStorage.setItem(AVISO, 'v2'); } catch { /* sin almacenamiento: solo se oculta */ }
       $('aviso-cookies').classList.add('oculto');
     });
   }
 
+  // «Fuentes jurídicas»: muestra la lista de fuentes oficiales donde busca Norma
+  $('ver-fuentes').addEventListener('click', () => {
+    const lista = $('lista-fuentes'), abierta = lista.classList.toggle('oculto') === false;
+    $('ver-fuentes').setAttribute('aria-expanded', String(abierta));
+  });
+
   const listo = Boolean(CFG.SUPABASE_URL && CFG.SUPABASE_KEY);
   // Sin servidor configurado: se avisa en la página (el HTML ya trae el estado conectado)
   if (!listo) {
-    $('lema').textContent = 'Tu inteligencia artificial especializada en derecho. Muy pronto investigará en fuentes oficiales del Perú y te mostrará de dónde sale cada dato.';
+    $('lema').textContent = 'Tu inteligencia artificial especializada en derecho. Muy pronto podrás consultar a Norma.';
     $('etiqueta-consultas').textContent = 'Muy pronto';
     const p = document.createElement('div');
     p.className = 'pronto';
@@ -54,6 +60,9 @@
   }
   const seguro = (u) => { try { const x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:' ? x.href : '#'; } catch { return '#'; } };
 
+  // Mensaje de Norma: avatar (isotipo, manual §78) + cuerpo
+  const conNorma = (html) => `<img class="avatar" src="img/isotipo-256.png" width="40" height="40" alt=""><div class="cuerpo"><span class="quien">Norma</span>${html}</div>`;
+
   function agregar(clase, html) {
     const d = document.createElement('div');
     d.className = `msj ${clase}`;
@@ -82,13 +91,13 @@
       html += `<div class="fuentes"><h4>Otras páginas oficiales consultadas</h4><p class="sinfuente">La búsqueda las encontró, pero no respaldan una frase concreta de la respuesta.</p><ul>` + r.consultadas.map((f) =>
         `<li><a href="${esc(seguro(f.url))}" target="_blank" rel="noopener noreferrer">${esc(f.titulo)}</a></li>`).join('') + `</ul></div>`;
     }
-    d.innerHTML = '<span class="quien">Norma</span>' + html;
+    d.innerHTML = conNorma(html);
   }
 
   async function consultar(texto) {
     boton.disabled = true; caja.value = ''; ajustar();
     agregar('yo', esc(texto).replace(/\n/g, '<br>'));
-    const d = agregar('ia', '<span class="quien">Norma</span><div class="pensando"><i></i>Identificando información jurídica relevante… puede tardar hasta un minuto.</div>');
+    const d = agregar('ia', conNorma('<div class="pensando" role="status"><i></i>Identificando información jurídica relevante… puede tardar hasta un minuto.</div>'));
     try {
       const r = await fetch(`${CFG.SUPABASE_URL}/functions/v1/legal-chat`, {
         method: 'POST',
@@ -96,12 +105,12 @@
         body: JSON.stringify({ pregunta: texto, historial: historial.slice(-6) }),
       });
       const datos = await r.json().catch(() => ({}));
-      if (!r.ok) { d.innerHTML = `<div class="alerta">${esc(datos.mensaje || 'No pude completar tu consulta. Inténtalo nuevamente.')}</div>`; return; }
+      if (!r.ok) { d.innerHTML = conNorma(`<div class="alerta">${esc(datos.mensaje || 'No pude completar tu consulta. Inténtalo nuevamente.')}</div>`); return; }
       pintarRespuesta(d, datos);
       historial.push({ rol: 'user', contenido: texto }, { rol: 'assistant', contenido: datos.texto || '' });
       if (typeof datos.restantes === 'number') $('restantes').textContent = datos.restantes === 1 ? 'Te queda 1 consulta hoy' : `Te quedan ${datos.restantes} consultas hoy`;
     } catch {
-      d.innerHTML = '<div class="alerta">No hay conexión. Revisa tu internet e inténtalo de nuevo.</div>';
+      d.innerHTML = conNorma('<div class="alerta">No pude completar tu consulta. Revisa tu conexión e inténtalo nuevamente.</div>');
     } finally {
       boton.disabled = false; mensajes.scrollTop = mensajes.scrollHeight;
     }
