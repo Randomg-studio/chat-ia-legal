@@ -66,7 +66,11 @@
       html += `<div class="fuentes"><h4>Fuentes oficiales</h4><ol>` + r.fuentes.map((f) =>
         `<li id="f-${f.n}"><a href="${esc(seguro(f.url))}" target="_blank" rel="noopener noreferrer">${esc(f.titulo)}</a>${f.cita ? `<q>${esc(f.cita)}</q>` : ''}</li>`).join('') + `</ol></div>`;
     } else {
-      html += `<p class="sinfuente">Sin fuentes oficiales en esta respuesta.</p>`;
+      html += `<p class="sinfuente">Sin fuentes oficiales citadas en esta respuesta.</p>`;
+    }
+    if (r.consultadas?.length) {
+      html += `<div class="fuentes"><h4>Otras páginas oficiales consultadas</h4><p class="sinfuente">La búsqueda las encontró, pero no respaldan una frase concreta de la respuesta.</p><ul>` + r.consultadas.map((f) =>
+        `<li><a href="${esc(seguro(f.url))}" target="_blank" rel="noopener noreferrer">${esc(f.titulo)}</a></li>`).join('') + `</ul></div>`;
     }
     d.innerHTML = html;
   }
