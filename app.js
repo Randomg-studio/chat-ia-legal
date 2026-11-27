@@ -89,12 +89,14 @@
       .replace(/ ?\[(\d+)\]/g, ' <a class="cita" href="#f-$1" data-n="$1" aria-label="Fuente $1">$1</a>')
       .replace(/ ?⚠️/g, ' <span class="marca-aviso" title="Sin fuente oficial verificada">⚠</span>');
     for (const l of lineas) {
-      const ul = l.match(/^\s*[-•*]\s+(.*)/), ol = l.match(/^\s*\d+[.)]\s+(.*)/), h = l.match(/^#{1,4}\s+(.*)/);
+      // «**1. Respuesta directa**» o «## 3. Fundamento» se muestran como título, sin el número
+      const hb = l.match(/^\s*\*\*\s*\d+[.)]\s+(.+?)\*\*\s*:?\s*$/);
+      const ul = l.match(/^\s*[-•*]\s+(.*)/), ol = hb ? null : l.match(/^\s*\d+[.)]\s+(.*)/), h = hb ? [l, hb[1]] : l.match(/^#{1,4}\s+(.*)/);
       if (ul || ol) {
         const tipo = ul ? 'ul' : 'ol';
         if (lista !== tipo) { cerrar(); html += `<${tipo}>`; lista = tipo; }
         html += `<li>${enLinea((ul || ol)[1])}</li>`;
-      } else if (h) { cerrar(); html += `<h3>${enLinea(h[1])}</h3>`; }
+      } else if (h) { cerrar(); html += `<h3>${enLinea(h[1].replace(/^\d+[.)]\s+/, ''))}</h3>`; } // títulos sin números
       else if (l.trim()) { cerrar(); html += `<p>${enLinea(l)}</p>`; }
       else cerrar();
     }
