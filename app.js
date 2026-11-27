@@ -209,10 +209,23 @@
   function ajustar() { caja.style.height = 'auto'; caja.style.height = Math.min(caja.scrollHeight, 240) + 'px'; }
   caja.addEventListener('input', ajustar);
   caja.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); $('formulario').requestSubmit(); } });
+  // Escudo: si la consulta trae datos personales, se tapan y la persona revisa antes de enviar
+  const NOMBRES = { '[DNI]': 'DNI', '[RUC]': 'RUC', '[CELULAR]': 'celular', '[CORREO]': 'correo', '[TARJETA]': 'tarjeta', '[CUENTA]': 'cuenta bancaria', '[PLACA]': 'placa' };
+  const avisoDatos = $('aviso-datos');
+  caja.addEventListener('input', () => { avisoDatos.hidden = true; });
   $('formulario').addEventListener('submit', (e) => {
     e.preventDefault();
-    const t = caja.value.trim();
-    if (t.length >= 3 && !boton.disabled) consultar(t);
+    let t = caja.value.trim();
+    if (t.length < 3 || boton.disabled) return;
+    const r = window.NormaGoEscudo ? window.NormaGoEscudo.tapar(t) : { texto: t, tipos: [] };
+    if (r.tipos.length) {
+      caja.value = r.texto; ajustar();
+      avisoDatos.textContent = `Encontramos datos personales (${r.tipos.map((x) => NOMBRES[x] || x).join(', ')}) y los cambiamos por ${r.tipos.join(', ')} para proteger a tu cliente. Revisa tu consulta y vuelve a enviarla.`;
+      avisoDatos.hidden = false; caja.focus();
+      return;
+    }
+    avisoDatos.hidden = true;
+    consultar(t);
   });
   document.querySelectorAll('.materia').forEach((b) => b.addEventListener('click', () => { caja.value = b.dataset.consulta; ajustar(); caja.focus(); caja.setSelectionRange(caja.value.length, caja.value.length); }));
   $('nueva-consulta').addEventListener('click', () => {

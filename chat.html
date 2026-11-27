@@ -12,7 +12,7 @@
   try { const t = localStorage.getItem('normago-tema'); if (t === 'claro' || t === 'oscuro') document.documentElement.dataset.theme = t === 'claro' ? 'light' : 'dark'; } catch { /* sin almacenamiento */ }
 </script>
 <link rel="preload" href="fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/chat.css?v=4">
+<link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
@@ -104,6 +104,7 @@
 
     <!-- Compositor -->
     <div class="compositor-zona">
+      <p class="aviso-datos" id="aviso-datos" role="status" hidden></p>
       <form class="compositor" id="formulario">
         <label class="solo-lectores" for="pregunta">Tu consulta jurídica</label>
         <textarea id="pregunta" rows="2" maxlength="4000" placeholder="Consulta, investiga o analiza un tema jurídico..."></textarea>
@@ -115,7 +116,7 @@
       </form>
       <details class="aviso-corto">
         <summary>NormaGo puede cometer errores: verifica las fuentes. No escribas datos de tus clientes. <span>Ver aviso legal</span></summary>
-        <p>NormaGo es una plataforma de inteligencia artificial especializada en información jurídica. Sus respuestas tienen carácter informativo, académico y de apoyo profesional. No constituyen asesoramiento legal personalizado ni sustituyen el criterio de un abogado habilitado. Verifica la exactitud, vigencia y aplicabilidad de las fuentes antes de tomar decisiones jurídicas. Beta gratis: 5 consultas al día por persona. No guardamos tus conversaciones: si recargas la página, se borran. <a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="legal/cookies.html">Cookies</a></p>
+        <p>NormaGo está hecho para aprender, investigar y ejercer el derecho de forma ética; no responde pedidos para cometer u ocultar delitos. Si escribes por error un DNI, celular u otro dato personal, lo reemplazamos antes de enviarlo. NormaGo es una plataforma de inteligencia artificial especializada en información jurídica. Sus respuestas tienen carácter informativo, académico y de apoyo profesional. No constituyen asesoramiento legal personalizado ni sustituyen el criterio de un abogado habilitado. Verifica la exactitud, vigencia y aplicabilidad de las fuentes antes de tomar decisiones jurídicas. Beta gratis: 5 consultas al día por persona. No guardamos tus conversaciones: si recargas la página, se borran. <a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="legal/cookies.html">Cookies</a></p>
       </details>
     </div>
   </main>
@@ -220,6 +221,7 @@
 </dialog>
 <script src="config.js?v=4"></script>
 <script src="cuenta.js?v=5"></script>
-<script src="app.js?v=15"></script>
+<script src="js/escudo.js?v=1"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>
