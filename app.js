@@ -63,7 +63,11 @@
     let html = (r.avisos || []).map((a) => `<div class="alerta">⚠️ ${esc(a)}</div>`).join('');
     // El aviso ⚠️ va al final de la oración (el texto llega cortado donde empieza o termina una cita)
     const mover = (t) => t.replace(/(\s?)⚠️([^.!?\n]*[.!?]?)/g, (m, sp, resto) => resto.trim() ? `${sp}${resto.replace(/^\s+/, sp ? '' : '')} ⚠️` : ' ⚠️');
-    html += md(mover(r.texto || ''));
+    // Si justo después viene una cita [n], esa oración sí tiene fuente: se quita el ⚠️
+    const texto = mover(r.texto || '').replace(/\s*⚠️(\s*\[\d+\])/g, '$1');
+    if (!texto.includes('⚠️')) r.avisos = (r.avisos || []).filter((a) => !a.includes('marcadas con ⚠️'));
+    html = (r.avisos || []).map((a) => `<div class="alerta">⚠️ ${esc(a)}</div>`).join('');
+    html += md(texto);
     if (r.fuentes?.length) {
       html += `<div class="fuentes"><h4>Fuentes oficiales</h4><ol>` + r.fuentes.map((f) =>
         `<li id="f-${f.n}"><a href="${esc(seguro(f.url))}" target="_blank" rel="noopener noreferrer">${esc(f.titulo)}</a>${f.cita ? `<q>${esc(f.cita)}</q>` : ''}</li>`).join('') + `</ol></div>`;
@@ -91,7 +95,7 @@
       if (!r.ok) { d.innerHTML = `<div class="alerta">${esc(datos.mensaje || 'No pude responder esta vez. Inténtalo de nuevo.')}</div>`; return; }
       pintarRespuesta(d, datos);
       historial.push({ rol: 'user', contenido: texto }, { rol: 'assistant', contenido: datos.texto || '' });
-      if (typeof datos.restantes === 'number') $('restantes').textContent = `Te quedan ${datos.restantes} consultas hoy`;
+      if (typeof datos.restantes === 'number') $('restantes').textContent = datos.restantes === 1 ? 'Te queda 1 consulta hoy' : `Te quedan ${datos.restantes} consultas hoy`;
     } catch {
       d.innerHTML = '<div class="alerta">No hay conexión. Revisa tu internet e inténtalo de nuevo.</div>';
     } finally {
