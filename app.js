@@ -77,7 +77,9 @@
     // El aviso ⚠️ va al final de la oración (el texto llega cortado donde empieza o termina una cita)
     const mover = (t) => t.replace(/(\s?)⚠️([^.!?\n]*[.!?]?)/g, (m, sp, resto) => resto.trim() ? `${sp}${resto.replace(/^\s+/, sp ? '' : '')} ⚠️` : ' ⚠️');
     // Si justo después viene una cita [n], esa oración sí tiene fuente: se quita el ⚠️
-    const texto = mover(r.texto || '').replace(/\s*⚠️(\s*\[\d+\])/g, '$1');
+    const texto = mover(r.texto || '').replace(/\s*⚠️(\s*\[\d+\])/g, '$1')
+      // La línea fija de cierre («no sustituye el asesoramiento profesional») no cita normas: sin ⚠️
+      .split('\n').map((l) => /no sustituye el asesoramiento profesional/i.test(l) ? l.replace(/\s*⚠️/g, '') : l).join('\n');
     if (!texto.includes('⚠️')) r.avisos = (r.avisos || []).filter((a) => !a.includes('marcadas con ⚠️'));
     html = (r.avisos || []).map((a) => `<div class="alerta">⚠️ ${esc(a)}</div>`).join('');
     html += md(texto);
