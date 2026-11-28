@@ -113,7 +113,7 @@
   }
   $('btn-entrar').addEventListener('click', () => abrir('entrar'));
   $('btn-cuenta').addEventListener('click', () => {
-    if (perfil) { $('cta-perfil').value = perfil.perfil; $('cta-comunica').checked = !!perfil.acepta_comunicaciones; $('cta-correo').textContent = sesion.email || ''; $('cta-plan').textContent = perfil.plan === 'free' ? 'Free (beta: 5 consultas al día)' : perfil.plan; }
+    if (perfil) { $('cta-perfil').value = perfil.perfil; $('cta-comunica').checked = !!perfil.acepta_comunicaciones; $('cta-correo').textContent = sesion.email || ''; $('cta-plan').textContent = perfil.plan === 'free' ? 'Free (gratis: 5 consultas al día)' : perfil.plan; }
     abrir('cuenta');
   });
 
