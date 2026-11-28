@@ -68,6 +68,13 @@
 
     <h2 id="voz">Si dictas por voz</h2>
     <p>El botón del micrófono usa el <strong>reconocimiento de voz de tu propio navegador</strong> para convertir lo que dices en texto. NormaGo no recibe ni guarda tu voz: solo recibe el texto que envías, después de que lo revises. Según tu navegador, el audio puede procesarse en tu equipo o en los servidores de quien hace el navegador (por ejemplo Google en Chrome o Apple en Safari), con sus propias políticas. Por eso, <strong>no dictes nombres ni datos de tus clientes</strong>. Si prefieres que tu voz no salga de tu equipo, escribe la consulta.</p>
+    <p>Para entenderte mejor, el dictado <strong>aprende de tus correcciones solo en este equipo</strong> (en el almacenamiento de tu navegador, <code>normago-voz-aprende</code>): si corriges dos veces la misma palabra, la próxima vez la escribe bien. Nunca aprende nombres propios, números ni etiquetas, y nada de eso se envía a NormaGo. <button type="button" id="olvidar-voz" style="padding:6px 12px;border:1px solid currentColor;border-radius:999px;background:transparent">Olvidar lo aprendido de mi voz</button> <span id="olvidar-voz-ok" role="status"></span></p>
+    <script>
+      document.getElementById('olvidar-voz').addEventListener('click', function () {
+        try { localStorage.removeItem('normago-voz-aprende'); } catch (e) { /* sin almacenamiento */ }
+        document.getElementById('olvidar-voz-ok').textContent = 'Listo: se borró lo aprendido en este equipo.';
+      });
+    </script>
 
     <h2>Tus derechos (ARCO)</h2>
     <p>Puedes pedir acceso, rectificación, cancelación u oposición sobre tus datos escribiendo a <a href="mailto:contacto@flexgogroup.com">contacto@flexgogroup.com</a>. Si tienes cuenta, puedes ver y cambiar tus datos en «Mi cuenta» y borrarla tú mismo. Si no quedas conforme con nuestra respuesta, puedes acudir a la Autoridad Nacional de Protección de Datos Personales.</p>
