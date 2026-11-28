@@ -12,7 +12,7 @@
   try { const t = localStorage.getItem('normago-tema'); if (t === 'claro' || t === 'oscuro') document.documentElement.dataset.theme = t === 'claro' ? 'light' : 'dark'; } catch { /* sin almacenamiento */ }
 </script>
 <link rel="preload" href="fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/chat.css?v=7">
+<link rel="stylesheet" href="css/chat.css?v=8">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
@@ -111,6 +111,7 @@
         <div class="comp-barra">
           <button type="button" class="icono-btn" disabled title="Adjuntar documentos: muy pronto" aria-label="Adjuntar documentos (muy pronto)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11-8.6 8.6a5 5 0 0 1-7-7l8.6-8.6a3.5 3.5 0 0 1 5 5l-8.6 8.6a2 2 0 0 1-2.8-2.8l7.9-7.9"/></svg></button>
           <span class="comp-info"><span id="restantes">5 consultas al día</span><span class="atajo"> · <kbd>⌘</kbd>/<kbd>Ctrl</kbd>+<kbd>Enter</kbd> para enviar</span></span>
+          <button type="button" class="icono-btn voz" id="b-voz" aria-label="Dictar por voz" aria-pressed="false" title="Dictar por voz"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
           <button type="submit" class="enviar" id="enviar" aria-label="Enviar consulta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
       </form>
@@ -245,5 +246,6 @@
 <script src="cuenta.js?v=9"></script>
 <script src="js/escudo.js?v=2"></script>
 <script src="app.js?v=19"></script>
+<script src="js/voz.js?v=1"></script>
 </body>
 </html>
